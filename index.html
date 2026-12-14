@@ -60,7 +60,7 @@
   .pagination button.active { background: var(--brand); color: #fff; border-color: var(--brand); font-weight: 600; }
   .pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
   .pagination span { font-size: 12px; color: var(--muted); }
-  table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 2365px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 2165px; }
   th { background: var(--brand-deep) !important; color: #fff; padding: 10px 6px; border: none; text-align: center; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.3px; position: sticky; top: 0; z-index: 2; white-space: nowrap; cursor: pointer; user-select: none; }
   th:hover { background: #04382a !important; }
   th .sort-arrow { font-size: 10px; margin-left: 2px; opacity: 0.5; }
@@ -68,9 +68,9 @@
   th .req { color: #f87171; margin-left: 2px; }
   td { border-bottom: 1px solid var(--line); padding: 7px 6px; vertical-align: top; text-align: center; font-variant-numeric: tabular-nums; }
   tbody tr:nth-child(even) td { background: var(--table-stripe); }
-  tbody tr:nth-child(even) td.sticky-col { background: var(--table-stripe) !important; }
+  tbody tr:nth-child(even) td.sticky-col, tbody tr:nth-child(even) td.sticky-col-right { background: var(--table-stripe) !important; }
   tr:hover td { background: var(--table-hover); }
-  tr:hover td.sticky-col { background: var(--table-hover) !important; }
+  tr:hover td.sticky-col, tr:hover td.sticky-col-right { background: var(--table-hover) !important; }
   td input, td select, td textarea { width: 100%; border: 1px solid var(--input-border); outline: none; padding: 7px 8px; font-size: 12px; font-family: inherit; background: var(--input-bg); color: var(--body); resize: vertical; min-height: 36px; border-radius: 4px; transition: background 0.15s, border-color 0.15s, box-shadow 0.15s; text-align: center; }
   td input[type="date"] { cursor: pointer; }
   td input[type="checkbox"] { border: none; }
@@ -78,14 +78,45 @@
   tbody tr:focus-within td { background: var(--brand-tint) !important; }
   tbody tr:focus-within td.missing { background: #fef2f2 !important; box-shadow: inset 3px 0 0 var(--danger); }
   body.dark-mode tbody tr:focus-within td.missing { background: rgba(239, 68, 68, 0.2) !important; }
-  td textarea[readonly] { background: var(--card-subtle); color: var(--muted); cursor: pointer; user-select: none; }
-  td textarea[readonly]:hover { background: var(--line); }
   td input.error, td select.error { background: #fef2f2; }
   body.dark-mode td input.error, body.dark-mode td select.error { background: rgba(239, 68, 68, 0.2); }
   td input:disabled, td select:disabled, td textarea:disabled { opacity: 0.4; cursor: not-allowed; }
   .row-num { text-align: center; color: var(--muted); font-size: 11px; font-weight: 500; background: var(--card-subtle); }
   .sticky-col { position: sticky; z-index: 1; background: var(--card); }
   .sticky-col-header { position: sticky; z-index: 3; background: var(--brand-deep) !important; }
+  .sticky-col-right { position: sticky; z-index: 1; background: var(--card); }
+  .sticky-col-right-header { position: sticky; z-index: 3; background: var(--brand-deep) !important; }
+  .sticky-submit { box-shadow: -4px 0 8px -2px rgba(15, 23, 42, 0.12); }
+  body.dark-mode .sticky-submit { box-shadow: -4px 0 10px -2px rgba(0, 0, 0, 0.45); }
+  tr.row-no-travel td.sticky-col-right { background: var(--card-subtle) !important; }
+  @keyframes rowFlash { 0%, 100% { box-shadow: inset 0 0 0 0 rgba(245,158,11,0); } 30%, 70% { box-shadow: inset 0 0 0 2px #f59e0b; background: #fef3c7 !important; } }
+  tr.row-flash td { animation: rowFlash 1.4s ease-in-out 2; }
+  body.dark-mode tr.row-flash td { background: rgba(245,158,11,0.22) !important; }
+  .tab-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 6px; border-radius: 999px; font-size: 10px; font-weight: 700; line-height: 1; vertical-align: middle; }
+  .tab-badge.danger { background: #dc2626; color: #fff; }
+  .tab-badge.warn { background: #d97706; color: #fff; }
+  .action-banner { border-radius: var(--radius); padding: 12px 15px; margin-bottom: 14px; border: 1px solid var(--line); border-left-width: 4px; font-size: 12.5px; line-height: 1.5; transition: background 0.15s; }
+  .action-banner.ab-ok { background: #f0fdf4; border-color: #bbf7d0; border-left-color: #16a34a; color: #166534; }
+  .action-banner.ab-warn { background: #fffbeb; border-color: #fde68a; border-left-color: #d97706; color: #92400e; }
+  .action-banner.ab-danger { background: #fef2f2; border-color: #fecaca; border-left-color: #dc2626; color: #991b1b; }
+  .action-banner.ab-info { background: var(--card-subtle); border-color: var(--line); border-left-color: var(--brand); color: var(--body); }
+  body.dark-mode .action-banner.ab-ok { background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.3); color: #6ee7b7; }
+  body.dark-mode .action-banner.ab-warn { background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.35); color: #fcd34d; }
+  body.dark-mode .action-banner.ab-danger { background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.35); color: #fca5a5; }
+  .ab-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 700; font-size: 13px; }
+  .ab-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .ab-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 10px; border-radius: 6px; background: rgba(255,255,255,0.65); border: 1px solid rgba(0,0,0,0.06); }
+  body.dark-mode .ab-item { background: rgba(15,23,42,0.45); border-color: rgba(255,255,255,0.08); }
+  .ab-actions { display: inline-flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .ab-btn { padding: 4px 10px; border-radius: 5px; font-size: 11px; font-weight: 600; cursor: pointer; font-family: inherit; border: 1px solid transparent; white-space: nowrap; transition: opacity 0.15s, background 0.15s; }
+  .ab-btn:hover { opacity: 0.9; }
+  .ab-btn-primary { background: var(--brand); color: #fff; }
+  .ab-btn-danger { background: #dc2626; color: #fff; }
+  .ab-btn-warn { background: #d97706; color: #fff; }
+  .ab-btn-subtle { background: var(--card); color: var(--ink); border-color: var(--line); }
+  .btn-reminder { font-size: 11px; padding: 3px 10px; border: 1px solid #bbf7d0; border-radius: 6px; background: var(--brand-tint); color: var(--brand-dark); cursor: pointer; font-family: inherit; font-weight: 600; transition: background 0.15s; }
+  .btn-reminder:hover { background: #dcfce7; }
+  body.dark-mode .btn-reminder { background: rgba(16,185,129,0.18); color: #34d399; border-color: rgba(16,185,129,0.35); }
   .row-del { cursor: pointer; color: var(--danger); font-weight: bold; text-align: center; font-size: 14px; border-radius: 4px; transition: background 0.15s; }
   .row-del:hover { background: #fef2f2; }
   body.dark-mode .row-del:hover { background: rgba(239, 68, 68, 0.2); }
@@ -189,6 +220,13 @@
   .weekly-summary tr.total-row td, .sheet-summary tr.total-row td { background: var(--brand-tint); color: var(--brand-dark); font-weight: 700; border-top: 2px solid var(--brand); }
   .ws-warn { color: #d97706; font-weight: 600; }
   .ws-ok { color: var(--brand); font-weight: 600; }
+  .wl-pill { display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+  .wl-pill.heavy { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+  .wl-pill.medium { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+  .wl-pill.light { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+  .wl-bonus-tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 999px; background: #e0f2fe; color: #0369a1; margin-left: 4px; vertical-align: middle; }
+  .wl-filter-btn { font-size: 11px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--body); font-weight: 600; cursor: pointer; font-family: inherit; }
+  .wl-filter-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
   .toast { position: fixed; bottom: 24px; right: 24px; background: #0f172a; color: #fff; padding: 12px 20px; border-radius: 8px; font-size: 13px; font-weight: 500; opacity: 0; transition: opacity 0.2s; z-index: 999; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
   .toast.show { opacity: 1; animation: toast-in 0.25s ease-out; }
   @keyframes toast-in { from { transform: translateY(8px); opacity: 0; } }
@@ -230,7 +268,7 @@
   @media print {
     body { background: #fff !important; color: #000 !important; padding: 0 !important; }
     .container { box-shadow: none !important; padding: 0 !important; border: none !important; }
-    .toolbar, .pagination, .row-del, .btn-undo, .btn-check, .btn-reset, .btn-dashboard, .nav-tabs, #themeToggleBtn, #signOutBtn { display: none !important; }
+    .toolbar, .pagination, .row-del, .btn-undo, .btn-check, .btn-reset, .btn-dashboard, .nav-tabs, #themeToggleBtn, #signOutBtn, #actionBanner, .tab-badge, #myUwWrap, #copyReminderBtn { display: none !important; }
     #secAccomplishment, #secTravel, #secCompliance, #secRating { display: block !important; }
     thead { display: table-header-group; }
     tr { break-inside: avoid; }
@@ -264,21 +302,31 @@
       </div>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);flex-wrap:wrap;gap:8px;">
-      <p style="font-size:12px;color:var(--muted);margin:0;">Signed in as <strong id="sessionBadge" style="color:var(--ink);font-weight:600;">—</strong> <button id="signOutBtn" onclick="signOut()" style="font-size:11px;margin-left:8px;padding:2px 8px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--body);cursor:pointer;font-family:inherit;">Sign out</button></p>
-      <div>
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted);">
+        <span>Signed in as <strong id="sessionBadge" style="color:var(--ink);font-weight:600;">—</strong> <button id="signOutBtn" onclick="signOut()" style="font-size:11px;margin-left:6px;padding:2px 8px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--body);cursor:pointer;font-family:inherit;">Sign out</button></span>
+        <span id="myUwWrap" style="display:inline-flex;align-items:center;gap:5px;padding-left:8px;border-left:1px solid var(--line);">
+          <label for="myUwSelect" style="font-size:12px;color:var(--muted);">Viewing as:</label>
+          <select id="myUwSelect" onchange="setMyUnderwriter(this.value)" style="font-size:11.5px;padding:2px 8px;border:1px solid var(--input-border);border-radius:6px;background:var(--card);color:var(--ink);font-weight:600;font-family:inherit;cursor:pointer;">
+            <option value="">All Underwriters</option>
+          </select>
+        </span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <button id="copyReminderBtn" class="btn-reminder" onclick="copyWeeklyReminder()" title="Copy ready-to-paste Messenger/Viber reminder for pending underwriters" style="display:none;">📢 Copy Weekly Reminder</button>
         <button id="themeToggleBtn" onclick="toggleTheme()" style="font-size:11px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--body);cursor:pointer;font-family:inherit;font-weight:500;">🌙 Dark Mode</button>
       </div>
     </div>
   </div>
 
   <div class="nav-tabs">
-    <button class="nav-tab active" data-tab="accomplishment" onclick="switchTab('accomplishment')">📋 Accomplishment Log</button>
-    <button class="nav-tab" data-tab="travel" onclick="switchTab('travel')">🚗 Travel Summary</button>
-    <button class="nav-tab" data-tab="compliance" onclick="switchTab('compliance')">⚖️ Compliance &amp; Infractions</button>
+    <button class="nav-tab active" data-tab="accomplishment" onclick="switchTab('accomplishment')">📋 Accomplishment Log<span class="tab-badge warn" id="badgeAcc" style="display:none;"></span></button>
+    <button class="nav-tab" data-tab="travel" onclick="switchTab('travel')">🚗 Travel Summary<span class="tab-badge danger" id="badgeTravel" style="display:none;"></span></button>
+    <button class="nav-tab" data-tab="compliance" onclick="switchTab('compliance')">⚖️ Compliance &amp; Infractions<span class="tab-badge danger" id="badgeComp" style="display:none;"></span></button>
     <button class="nav-tab" data-tab="rating" onclick="switchTab('rating')">⭐ Rating Assessment</button>
   </div>
 
   <div id="secAccomplishment">
+    <div id="actionBanner" style="display:none;"></div>
     <div class="toolbar">
       <button class="btn-add" onclick="addRow()">+ Add Row</button>
       <button class="btn-undo" id="undoBtn" onclick="undoDelete()" disabled>↺ Undo</button>
@@ -323,6 +371,7 @@
   <div id="secRating" style="display:none;">
     <div class="sheet-summary" id="ratingSection"></div>
   </div>
+  <input type="file" id="prodJsonInput" accept=".json,application/json" style="display:none" onchange="handleProdJsonFile(event)">
 </div>
 <datalist id="travelOrderList">
   <option value="NO TRAVEL - OFFICE DUTY">
@@ -336,6 +385,10 @@
     <h3 style="margin-bottom:4px;font-size:17px;border:none;padding:0;">Accomplishment Monitor</h3>
     <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Please enter your access password to continue.</p>
     <input type="password" id="loginPass" placeholder="Enter password" onkeydown="if(event.key==='Enter')attemptLogin()">
+    <label for="loginUw" style="font-size:11.5px;color:var(--muted);display:block;margin:10px 0 4px;text-align:left;font-weight:600;">Your Underwriter Code <span style="font-weight:400;">(optional — for personal reminders)</span></label>
+    <select id="loginUw" style="width:100%;padding:8px 10px;border:1px solid var(--input-border);border-radius:6px;font-size:13px;font-family:inherit;background:var(--input-bg);color:var(--body);margin-bottom:2px;" onkeydown="if(event.key==='Enter')attemptLogin()">
+      <option value="">All Underwriters / Supervisor View</option>
+    </select>
     <label style="font-size:12px;color:var(--muted);display:block;margin:8px 0 4px;cursor:pointer;"><input type="checkbox" onchange="togglePass()" style="vertical-align:-1px;"> Show password</label>
     <p id="loginError"></p>
     <button class="btn-acknowledge" onclick="attemptLogin()">Sign In</button>
@@ -369,6 +422,18 @@
   <div class="modal-box" style="max-width:580px;border-top:6px solid var(--brand);padding:22px 24px;">
     <button class="modal-close" onclick="closeInfractionModal()">&times;</button>
     <div id="infractionModalContent"></div>
+  </div>
+</div>
+<div class="modal-overlay" id="reminderModal" onclick="if(event.target===this)closeReminderModal()">
+  <div class="modal-box" style="max-width:560px;border-top:6px solid var(--brand);padding:20px 22px;text-align:left;">
+    <button class="modal-close" onclick="closeReminderModal()">&times;</button>
+    <h3 style="margin:0 0 6px;border:none;padding:0;font-size:16px;">📢 Weekly Group Chat Reminder</h3>
+    <p id="reminderSubtitle" style="font-size:12px;color:var(--muted);margin:0 0 10px;">Ready to paste into Messenger, Viber, or email.</p>
+    <textarea id="reminderText" rows="10" style="width:100%;padding:10px;border:1px solid var(--input-border);border-radius:6px;font-family:inherit;font-size:12.5px;line-height:1.5;background:var(--input-bg);color:var(--body);resize:vertical;"></textarea>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+      <button type="button" class="ab-btn ab-btn-subtle" style="padding:7px 14px;font-size:12px;" onclick="closeReminderModal()">Close</button>
+      <button type="button" class="ab-btn ab-btn-primary" style="padding:7px 14px;font-size:12px;" onclick="copyReminderTextFromModal()">📋 Copy Message</button>
+    </div>
   </div>
 </div>
 
@@ -407,12 +472,11 @@ const COLS = [
   { key: 'fsh', header: 'FSH', width: 40, type: 'checkbox' },
   { key: 'nci', header: 'NCI', width: 40, type: 'checkbox' },
   { key: 'tip', header: 'TIP', width: 40, type: 'checkbox' },
-  { key: 'feedback', header: 'Feedbacks / Narrative Report', width: 260, type: 'textarea', maxlen: 500, required: true },
-  { key: 'comment', header: "Supervisor's Comment", width: 200, type: 'textarea', maxlen: 300, locked: true }
+  { key: 'feedback', header: 'Feedbacks / Narrative Report', width: 260, type: 'textarea', maxlen: 500, required: true }
 ];
 
 const underwriters = ["QND","ERL","GPUB","ICG","JABU","JBB","JFM","JNL","LBB","LLM","METB","MMS","NJE","PTJ","SJGN","TMR","JSE","WGK"];
-const defaultRow = { underwriter:"", travelOrder:"", startDate:"", endDate:"", venue:"", agency:"", purpose:"", contact:"", male:"", female:"", total:"", brochure:"", rice:false, corn:false, hvc:false, liv:false, fsh:false, nci:false, tip:false, feedback:"", comment:"", submittedAt:"", _submitted:false };
+const defaultRow = { underwriter:"", travelOrder:"", startDate:"", endDate:"", venue:"", agency:"", purpose:"", contact:"", male:"", female:"", total:"", brochure:"", rice:false, corn:false, hvc:false, liv:false, fsh:false, nci:false, tip:false, feedback:"", submittedAt:"", _submitted:false };
 
 let data = [];
 let rowIdCounter = 0;
@@ -436,6 +500,7 @@ let travelError = false;
 let travelReqSeq = 0;
 let compData = [];
 let compLoading = false;
+let compLoadedOnce = false;
 let compError = false;
 let compReqSeq = 0;
 let compUw = '';
@@ -443,7 +508,8 @@ let compSources = {};
 let compPeriod = currentQuarterKey();
 let compQ = compPeriod;
 let ratingUw = 'ALL';
-let ratingPeriod = currentQuarterKey();
+let ratingPeriod = '';
+let myUnderwriter = '';
 
 
 function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
@@ -528,7 +594,7 @@ function renderHeaders() {
     const sticky = i === 0 ? ' class="sticky-col-header" style="left:28px;width:' + c.width + 'px"' : ' style="width:' + c.width + 'px"';
     tr.innerHTML += `<th${sticky} onclick="sortBy(${i})">${c.header}${req}<span class="sort-arrow${cls}">${arrow}</span></th>`;
   });
-  tr.innerHTML += '<th style="width:70px;cursor:default;">Submit</th><th style="width:28px;cursor:default;">&times;</th>';
+  tr.innerHTML += '<th class="sticky-col-right-header sticky-submit" style="width:74px;min-width:74px;right:28px;cursor:default;">Submit</th><th class="sticky-col-right-header" style="width:28px;min-width:28px;right:0;cursor:default;">&times;</th>';
 }
 
 function render() {
@@ -561,14 +627,13 @@ function render() {
     let cells = `<td class="row-num sticky-col" style="left:0;">${num}</td>`;
     COLS.forEach((c, ci) => {
       const stick = ci === 0 ? ' class="sticky-col" style="left:28px;"' : '';
-      const dis = (noTravel && c.key !== 'travelOrder' && c.key !== 'startDate' && c.key !== 'endDate' && c.key !== 'underwriter' && !c.locked) ? ' disabled' : '';
+      const dis = (noTravel && c.key !== 'travelOrder' && c.key !== 'startDate' && c.key !== 'endDate' && c.key !== 'underwriter') ? ' disabled' : '';
       if (c.type === 'select') {
         cells += `<td${stick}><select onchange="updateField(${row._id},'${c.key}',this.value)"${dis}>${makeOptions(c.key==='purpose'?PURPOSES:underwriters,row[c.key],c.key==='purpose'?'Select activity':'Choose name')}</select></td>`;
       } else if (c.type === 'date') {
         cells += `<td><input type="date" value="${row[c.key]||''}" onclick="openDatePicker(this)" onkeydown="openDatePicker(this,event)" oninput="updateField(${row._id},'${c.key}',this.value)" onchange="updateField(${row._id},'${c.key}',this.value)"${dis}></td>`;
       } else if (c.type === 'textarea') {
-        const locked = c.locked && !noTravel ? ' readonly' : '';
-        cells += `<td><textarea rows="1"${locked} oninput="autoResize(this);updateField(${row._id},'${c.key}',this.value)" onclick="unlockComment(this)" maxlength="${c.maxlen||999}"${dis}>${escHtml(row[c.key]||'')}</textarea></td>`;
+        cells += `<td><textarea rows="1" oninput="autoResize(this);updateField(${row._id},'${c.key}',this.value)" maxlength="${c.maxlen||999}"${dis}>${escHtml(row[c.key]||'')}</textarea></td>`;
       } else if (c.type === 'checkbox') {
         cells += `<td style="text-align:center"><input type="checkbox" ${row[c.key]?'checked':''} onchange="updateField(${row._id},'${c.key}',this.checked);updateSummary();"${dis}></td>`;
       } else if (c.type === 'number') {
@@ -581,8 +646,8 @@ function render() {
       }
     });
     const submitted = row._submitted;
-    cells += `<td style="text-align:center;padding:2px;"><button class="btn-row-submit ${submitted?'submitted':''}" onclick="${submitted?'':'submitRow('+row._id+')'}" ${submitted?'disabled':''}>${submitted?'Complete':'Submit'}</button></td>`;
-    cells += `<td class="row-del" onclick="if(confirm('Delete this row?'))deleteRow(${row._id})" title="Delete">&times;</td>`;
+    cells += `<td class="sticky-col-right sticky-submit" style="text-align:center;padding:4px;right:28px;width:74px;min-width:74px;"><button class="btn-row-submit ${submitted?'submitted':''}" onclick="${submitted?'':'submitRow('+row._id+')'}" ${submitted?'disabled':''}>${submitted?'Complete':'Submit'}</button></td>`;
+    cells += `<td class="row-del sticky-col-right" style="right:0;width:28px;min-width:28px;" onclick="if(confirm('Delete this row?'))deleteRow(${row._id})" title="Delete">&times;</td>`;
     tr.innerHTML = cells;
     tbody.appendChild(tr);
   });
@@ -594,6 +659,8 @@ function render() {
   renderCompliance();
   document.getElementById('rowCount').textContent = filtered.length;
   updateSummary();
+  renderActionBanner();
+  updateTabBadges();
   safeRaf(syncTopScroll);
 }
 
@@ -634,7 +701,7 @@ function getFilteredData() {
       const isDraft = !startM && !endM;
       if (!isDraft && startM !== monthFilter && endM !== monthFilter) return false;
     }
-    if (search) { const s = [r.underwriter,r.travelOrder,r.startDate,r.endDate,r.venue,r.agency,r.purpose,r.contact,r.feedback,r.comment].join(' ').toLowerCase(); if (!s.includes(search)) return false; }
+    if (search) { const s = [r.underwriter,r.travelOrder,r.startDate,r.endDate,r.venue,r.agency,r.purpose,r.contact,r.feedback].join(' ').toLowerCase(); if (!s.includes(search)) return false; }
     return true;
   });
 }
@@ -676,7 +743,150 @@ function sortBy(colIdx) {
   renderHeaders(); render();
 }
 
-function saveToLocal() { localStorage.setItem('acc_data', JSON.stringify(data.map(({_id,...r})=>r))); }
+// ===== GOOGLE SHEET "AppState" CLOUD STORAGE (replaces browser localStorage) =====
+let cloudStateReady = false;
+let cloudStateReqSeq = 0;
+let savedProdUrl = '';
+let draftSaveTimer = null;
+let pendingDraftScope = '';
+
+function getUserStateScope() {
+  if (myUnderwriter && underwriters.includes(myUnderwriter)) return 'UW:' + myUnderwriter;
+  if (isAdmin()) return 'ADMIN';
+  return '';
+}
+
+function getEffectiveDraftScope(draftRows) {
+  const explicit = getUserStateScope();
+  if (explicit) return explicit;
+  const firstUw = (draftRows || []).map(r => (r.underwriter || '').trim().toUpperCase()).find(u => underwriters.includes(u));
+  return firstUw ? ('UW:' + firstUw) : '';
+}
+
+async function saveCloudState(scope, key, value) {
+  if (!scope || !key) return false;
+  try {
+    await fetch(APPS_SCRIPT_URL + '?mode=state_save', {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ scope: scope, key: key, value: value })
+    });
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+async function deleteCloudState(scope, key) {
+  if (!scope || !key) return false;
+  try {
+    await fetch(APPS_SCRIPT_URL + '?mode=state_delete', {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ scope: scope, key: key })
+    });
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function draftSignature(r) {
+  return [r.underwriter, r.travelOrder, r.startDate, r.endDate, r.venue, r.agency, r.purpose, r.feedback]
+    .map(v => String(v || '').trim().toUpperCase()).join('|');
+}
+
+function getUnsubmittedDraftsForScope(scope) {
+  const allDrafts = data.filter(r => !r._submitted && !isBlankRow(r));
+  if (scope && scope.startsWith('UW:')) {
+    const uw = scope.slice(3).toUpperCase();
+    return allDrafts.filter(r => !r.underwriter || String(r.underwriter).trim().toUpperCase() === uw);
+  }
+  return allDrafts;
+}
+
+function flushDraftsToSheet(scopeOverride) {
+  if (draftSaveTimer) { clearTimeout(draftSaveTimer); draftSaveTimer = null; }
+  const drafts = getUnsubmittedDraftsForScope(scopeOverride || getUserStateScope());
+  const scope = scopeOverride || pendingDraftScope || getEffectiveDraftScope(drafts);
+  pendingDraftScope = '';
+  if (!scope) return;
+  const clean = drafts.map(({ _id, ...r }) => r);
+  const st = document.getElementById('saveStatus');
+  if (st) st.textContent = 'saving to sheet...';
+  saveCloudState(scope, 'drafts', clean).then(ok => {
+    if (st) st.textContent = ok ? (clean.length ? 'draft saved (sheet)' : 'synced') : 'offline';
+  });
+}
+
+function saveToLocal(immediate) {
+  const drafts = getUnsubmittedDraftsForScope(getUserStateScope());
+  const scope = getEffectiveDraftScope(drafts);
+  if (!scope) return;
+  pendingDraftScope = scope;
+  if (draftSaveTimer) { clearTimeout(draftSaveTimer); draftSaveTimer = null; }
+  if (immediate) {
+    flushDraftsToSheet(scope);
+    return;
+  }
+  const st = document.getElementById('saveStatus');
+  if (st) st.textContent = 'saving draft...';
+  draftSaveTimer = setTimeout(() => flushDraftsToSheet(scope), 1500);
+}
+
+async function loadCloudState(scopeOverride) {
+  const seq = ++cloudStateReqSeq;
+  const scope = (scopeOverride !== undefined) ? scopeOverride : getUserStateScope();
+  try {
+    const resp = await fetch(APPS_SCRIPT_URL + '?mode=state&scope=' + encodeURIComponent(scope || '') + '&_=' + Date.now());
+    const json = await resp.json();
+    if (seq !== cloudStateReqSeq) return false;
+    if (!json || Array.isArray(json) || json.ok !== true) {
+      cloudStateReady = false;
+      return false;
+    }
+    cloudStateReady = true;
+
+    const g = json.global || {};
+    if (typeof g.prod_url === 'string') savedProdUrl = g.prod_url;
+    if (g.prod_scores && g.prod_scores.scores && typeof g.prod_scores.scores === 'object') {
+      prodScoreCache = g.prod_scores;
+      renderRatingAssessment();
+    }
+
+    const u = json.user || {};
+    if (u.theme === 'dark' || u.theme === 'light') {
+      applyTheme(u.theme);
+    }
+
+    if (Array.isArray(u.drafts) && u.drafts.length) {
+      const existingSigs = new Set(data.map(draftSignature));
+      let added = 0;
+      for (let i = u.drafts.length - 1; i >= 0; i--) {
+        const dr = Object.assign({}, defaultRow, u.drafts[i], { _submitted: false });
+        if (isBlankRow(dr)) continue;
+        const sig = draftSignature(dr);
+        if (!existingSigs.has(sig)) {
+          existingSigs.add(sig);
+          dr._id = ++rowIdCounter;
+          data.unshift(dr);
+          added++;
+        }
+      }
+      if (added > 0) {
+        autoTotalAll();
+        updateUwFilter();
+        render();
+        showToast('Restored ' + added + ' saved draft(s) from Google Sheet (AppState)');
+      }
+    }
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
 
 function updateField(id, field, value) {
   const row = data.find(r => r._id === id);
@@ -703,6 +913,8 @@ function updateField(id, field, value) {
       saveToLocal(); render(); return;
     }
     saveToLocal();
+    renderActionBanner();
+    updateTabBadges();
   }
 }
 
@@ -768,11 +980,6 @@ function autoTotalAll() {
   });
 }
 
-function unlockComment(el) {
-  if (!el.hasAttribute('readonly')) return;
-  if (!isAdmin()) return;
-  el.removeAttribute('readonly'); el.style.background=''; el.style.color=''; el.style.cursor=''; el.focus();
-}
 function autoResize(ta) { ta.style.height='auto'; ta.style.height=ta.scrollHeight+'px'; }
 
 function addRow() {
@@ -792,7 +999,7 @@ function addRow() {
 function deleteRow(id) {
   deletedRow = data.find(r => r._id === id);
   data = data.filter(r => r._id !== id);
-  saveToLocal(); updateUwFilter(); render();
+  saveToLocal(true); updateUwFilter(); render();
   document.getElementById('undoBtn').disabled = false;
 }
 
@@ -802,7 +1009,7 @@ function undoDelete() {
   data.unshift(deletedRow);
   deletedRow = null;
   document.getElementById('undoBtn').disabled = true;
-  saveToLocal(); updateUwFilter(); render();
+  saveToLocal(true); updateUwFilter(); render();
   const wrapper = document.getElementById('tableWrapper');
   if (wrapper) wrapper.scrollTop = 0;
   showToast('Row restored');
@@ -812,8 +1019,9 @@ function filterTable() { currentPage = 1; render(); }
 
 function promptReset() {
   if (!isAdmin()) { showToast('Admin access required'); return; }
-  if (confirm('Are you sure? This will clear all data entries.')) {
-    localStorage.removeItem('acc_data');
+  if (confirm('Are you sure? This will clear all data entries and saved drafts in AppState.')) {
+    const sc = getUserStateScope();
+    if (sc) deleteCloudState(sc, 'drafts');
     data = []; rowIdCounter = 0;
     deletedRow = null;
     document.getElementById('undoBtn').disabled = true;
@@ -1026,19 +1234,97 @@ function selectTravelUnderwriter(uw) {
   renderTravelSummary();
 }
 
+function ensureRowVisibleInFilters(uw, startDate) {
+  const sb = document.getElementById('searchBox');
+  if (sb && sb.value) sb.value = '';
+  const uwSel = document.getElementById('uwFilter');
+  if (uwSel && uwSel.value && uw && uwSel.value !== uw) uwSel.value = '';
+  const targetM = getMonth(startDate);
+  const curM = getMonth(new Date().toISOString().slice(0, 10));
+  const mSel = document.getElementById('monthFilter');
+  if (mSel && targetM) {
+    if (mSel.value === 'CURRENT' && targetM !== curM) mSel.value = 'ALL';
+    else if (mSel.value !== 'ALL' && mSel.value !== 'CURRENT' && mSel.value !== targetM) mSel.value = 'ALL';
+  }
+}
+
 function quickDeclareWeek(uw, startDate, endDate) {
   switchTab('accomplishment');
   const newRow = Object.assign({}, defaultRow, {
+    _id: ++rowIdCounter,
     underwriter: uw || '',
     startDate: startDate || '',
     endDate: endDate || '',
     travelOrder: ''
   });
   data.unshift(newRow);
+  saveToLocal();
+  updateUwFilter();
+  ensureRowVisibleInFilters(newRow.underwriter, newRow.startDate);
   filterTable();
-  showToast(`Added draft row for ${uw} (${startDate} to ${endDate}). Enter Travel Order or NO TRAVEL.`);
+  showToast(`Added draft row for ${uw} (${startDate} to ${endDate}). Enter Travel Order or NO TRAVEL, then click Submit.`);
   const wrap = document.getElementById('tableWrapper');
   if (wrap) wrap.scrollTop = 0;
+  const tr = document.querySelector(`tr[data-row-id="${newRow._id}"]`);
+  if (tr) {
+    tr.classList.add('row-flash');
+    const toInput = tr.querySelector('input[type="text"]');
+    if (toInput) toInput.focus();
+  }
+}
+
+function quickDeclareOfficeDuty(uw, startDate, endDate) {
+  switchTab('accomplishment');
+  const newRow = Object.assign({}, defaultRow, {
+    _id: ++rowIdCounter,
+    underwriter: uw || '',
+    startDate: startDate || '',
+    endDate: endDate || '',
+    travelOrder: 'NO TRAVEL - OFFICE DUTY'
+  });
+  data.unshift(newRow);
+  saveToLocal();
+  updateUwFilter();
+  ensureRowVisibleInFilters(newRow.underwriter, newRow.startDate);
+  filterTable();
+  showToast(`Office Duty draft ready for ${uw} (${startDate} to ${endDate}). Click Submit on the right!`);
+  const wrap = document.getElementById('tableWrapper');
+  if (wrap) wrap.scrollTop = 0;
+  const tr = document.querySelector(`tr[data-row-id="${newRow._id}"]`);
+  if (tr) {
+    tr.classList.add('row-flash');
+    const btn = tr.querySelector('.btn-row-submit');
+    if (btn) btn.focus();
+  }
+}
+
+function jumpToDraft(rowId) {
+  const row = rowId ? data.find(r => r._id === rowId && !r._submitted) : data.find(r => !r._submitted && !isBlankRow(r));
+  if (!row) { showToast('No unsubmitted draft found'); return; }
+  switchTab('accomplishment');
+  ensureRowVisibleInFilters(row.underwriter, row.startDate);
+  const filtered = getFilteredData();
+  const idx = filtered.findIndex(r => r._id === row._id);
+  if (idx >= 0) currentPage = Math.floor(idx / PAGE_SIZE) + 1;
+  else currentPage = 1;
+  render();
+  const tr = document.querySelector(`tr[data-row-id="${row._id}"]`);
+  if (tr) {
+    tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    tr.classList.remove('row-flash');
+    void tr.offsetWidth;
+    tr.classList.add('row-flash');
+    const btn = tr.querySelector('.btn-row-submit');
+    if (btn) btn.focus();
+  }
+  showToast('Scrolled to unsubmitted draft — click Submit to save to Google Sheets.');
+}
+
+function openTravelMonthForUw(monthLabel, uw) {
+  if (monthLabel) travelMonth = monthLabel;
+  if (uw) travelUw = uw;
+  switchTab('travel');
+  loadTravelData();
 }
 
 function renderWeeklySummary() {
@@ -1396,7 +1682,7 @@ function renderTravelSummary() {
     html += '</div>';
 
     // Regional Matrix Table
-    html += '<div style="margin-bottom:12px;font-size:12px;color:var(--muted);">Click any underwriter\'s name to inspect their personal weekly breakdown.</div>';
+    html += '<div style="margin-bottom:12px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><span>Click any underwriter\'s name to inspect their personal weekly breakdown.</span><button type="button" class="btn-reminder" onclick="copyWeeklyReminder()">📢 Copy Weekly Reminder</button></div>';
     html += '<table><thead><tr>';
     html += '<th style="text-align:left;">Underwriter</th>';
     weeks.forEach(w => {
@@ -1589,8 +1875,11 @@ async function loadComplianceData() {
     compSources = {};
     labels.forEach(l => compSources[l] = (sheetCache[l] && sheetCache[l].error) ? 'unreachable' : 'ok');
     compLoading = false;
+    compLoadedOnce = true;
     renderCompliance();
     renderRatingAssessment();
+    renderActionBanner();
+    updateTabBadges();
     return;
   }
   compLoading = true; compError = false;
@@ -1607,10 +1896,14 @@ async function loadComplianceData() {
   compSources = {};
   labels.forEach((l, i) => compSources[l] = results[i].error ? 'unreachable' : 'ok');
   compLoading = false;
+  compLoadedOnce = true;
   renderCompliance();
   renderRatingAssessment();
+  renderActionBanner();
+  updateTabBadges();
 }
 function reloadComplianceData() {
+  compLoadedOnce = false;
   sheetMonthOptions().forEach(l => delete sheetCache[l]);
   loadComplianceData();
 }
@@ -2265,6 +2558,378 @@ function getCauseOfRating(u) {
     '</ul>';
 }
 
+// ===== 70/30 FINAL RATING MERGE (PCIC-Local shared-data.json + Option 1 Workload Fairness) =====
+const PROD_UW_ROSTER = [
+  { code:'ERL',  name:'Emeliano Loreto III',  territory:'Emeliano Loreto III',  role:'Lead' },
+  { code:'GPUB', name:'Glenn Pierre Babia',   territory:'Glenn Pierre Babia',   role:'Lead' },
+  { code:'ICG',  name:'Ivvah Gonzales',       territory:'Ivvah Gonzales',       role:'Lead' },
+  { code:'JABU', name:'John Anthony Uayan',   territory:'John Anthony Uayan (Asst: Winston Khu)', role:'Lead' },
+  { code:'WGK',  name:'Winston Khu',          territory:'John Anthony Uayan (Asst: Winston Khu)', role:'Asst' },
+  { code:'JBB',  name:'Joemar Bada',          territory:'Joemar Bada',          role:'Lead' },
+  { code:'JFM',  name:'Jean Madelo',          territory:'Jean Madelo',          role:'Lead' },
+  { code:'JNL',  name:'Jeffrey Lomboy',       territory:'Jeffrey Lomboy',       role:'Lead' },
+  { code:'LBB',  name:'Leonie Lee Baguhin',   territory:'Leonie Lee Baguhin',   role:'Lead' },
+  { code:'LLM',  name:'Lilibeth Manzano',     territory:'Lilibeth Manzano',     role:'Lead' },
+  { code:'METB', name:'Matt Ernest Badilla',  territory:'Matt Ernest Badilla',  role:'Lead' },
+  { code:'MMS',  name:'Mary Fe Salibongcogon',territory:'Mary Fe Salibongcogon',role:'Lead' },
+  { code:'NJE',  name:'Nikki Jo Ello',        territory:'Nikki Jo Ello',        role:'Lead' },
+  { code:'PTJ',  name:'Pauline Jamero',       territory:'Pauline Jamero (Asst: Jazmine Estrella)', role:'Lead' },
+  { code:'JSE',  name:'Jazmine Estrella',     territory:'Pauline Jamero (Asst: Jazmine Estrella)', role:'Asst' },
+  { code:'QND',  name:'Quennie Decipolo',     territory:'Quennie Decipolo',     role:'Lead' },
+  { code:'SJGN', name:'Sarah Jane Nadala',    territory:'Sarah Jane Nadala',    role:'Lead' },
+  { code:'TMR',  name:'Teddy Mae Rosel',      territory:'Teddy Mae Rosel',      role:'Lead' }
+];
+const PROD_ROSTER_BY_CODE = {};
+PROD_UW_ROSTER.forEach(u => { PROD_ROSTER_BY_CODE[u.code] = u; });
+
+let prodScoreCache = null; // { scores: { ERL: { pct, baseIpcr, wlBonus, ipcr, workloadIndex, wlTier, wlTierLabel, staff, tgtFPerStaff, tgtGPerStaff, lgus, territory, farmers } }, source, exportedAt }
+let ratingSortMode = 'combined'; // 'combined' | 'spms'
+let ratingWlFilter = 'all'; // 'all' | 'heavy' | 'medium' | 'light'
+
+function loadSavedProdScores() {
+  // Loaded asynchronously from Google Sheet "AppState" (GLOBAL -> prod_scores) via loadCloudState()
+}
+
+function prodEffFarmersTgt(d) {
+  const s = (d.rice25||0)+(d.corn25||0)+(d.hvc25||0)+(d.liv25||0)+(d.fsh25||0)+(d.nca25||0);
+  if (d.farmersTgtManual && (d.totalFarmers25 > 0)) return d.totalFarmers25;
+  if (s === 0 && (d.totalFarmers25 > 0)) return d.totalFarmers25;
+  return s;
+}
+function prodUnmeasuredRegular(ytd) {
+  if (!(ytd > 0)) return '';
+  if (ytd < 0.0001) return '20.0';
+  if (ytd < 0.010) return '40.0';
+  if (ytd < 0.100) return '60.0';
+  return '80.0';
+}
+function prodUnmeasuredPct(ytd) {
+  if (!(ytd > 0)) return '';
+  if (ytd < 0.01) return '25.0';
+  if (ytd < 0.10) return '50.0';
+  return '75.0';
+}
+function prodPctOf(a, b) {
+  if (!(b > 0)) return '';
+  return ((a / b) * 100).toFixed(1);
+}
+function prodCalcOverall(row) {
+  const comp = [
+    { pct: Math.min(parseFloat(row.gpsPct)||0, 100), active: ((row.gps2025||0) > 0 || (row.gps2026||0) > 0), w: 0.25 },
+    { pct: Math.min(parseFloat(row.totalPct)||0, 100), active: ((row.totalFarmers25||0) > 0 || (row.totalFarmers||0) > 0), w: 0.25 },
+    { pct: Math.min(parseFloat(row.adssPct)||0, 100), active: ((row.adss25||0) > 0 || (row.adss26||0) > 0), w: 0.20 },
+    { pct: Math.min(parseFloat(row.cfidpPct)||0, 100), active: ((row.cfidp25||0) > 0 || (row.cfidp26||0) > 0), w: 0.15 },
+    { pct: Math.min(parseFloat(row.agriAgraPct)||0, 100), active: ((row.agriAgra25||0) > 0 || (row.agriAgra||0) > 0), w: 0.075 },
+    { pct: Math.min(parseFloat(row.regularPct)||0, 100), active: ((row.regular25||0) > 0 || (row.regular||0) > 0), w: 0.075 }
+  ];
+  let sumW = 0, scoreSum = 0;
+  comp.forEach(c => { if (c.active) { sumW += c.w; scoreSum += c.pct * c.w; } });
+  return sumW > 0 ? (scoreSum / sumW) : 0;
+}
+function prodCalcCscRating(pct) {
+  if (pct >= 130) return 5.00;
+  if (pct >= 115) return +(4.0 + ((pct - 115) / 15) * 0.99).toFixed(2);
+  if (pct >= 100) return +(3.0 + ((pct - 100) / 15) * 0.99).toFixed(2);
+  if (pct >= 51)  return +(2.0 + ((pct - 51)  / 49) * 0.99).toFixed(2);
+  if (pct > 0)    return +(1.0 + (pct / 50) * 0.99).toFixed(2);
+  return 1.00;
+}
+function prodCalcIpcrScore(t) {
+  const mfos = [
+    { pct: parseFloat(t.totalPct)||0,    active: ((t.totalFarmers25||0)>0||(t.totalFarmers||0)>0), w: 0.25  },
+    { pct: parseFloat(t.gpsPct)||0,      active: ((t.gps2025||0)>0||(t.gps2026||0)>0),             w: 0.25  },
+    { pct: parseFloat(t.adssPct)||0,     active: ((t.adss25||0)>0||(t.adss26||0)>0),               w: 0.20  },
+    { pct: parseFloat(t.cfidpPct)||0,    active: ((t.cfidp25||0)>0||(t.cfidp26||0)>0),             w: 0.15  },
+    { pct: parseFloat(t.agriAgraPct)||0, active: ((t.agriAgra25||0)>0||(t.agriAgra||0)>0),         w: 0.075 },
+    { pct: parseFloat(t.regularPct)||0,  active: ((t.regular25||0)>0||(t.regular||0)>0),           w: 0.075 }
+  ];
+  let sumW = 0, sum = 0;
+  mfos.forEach(m => {
+    if (m.active) {
+      sumW += m.w;
+      sum += +(prodCalcCscRating(m.pct) * m.w).toFixed(3);
+    }
+  });
+  if (sumW <= 0) return null;
+  return +(sumW < 0.9999 ? (sum / sumW) : sum).toFixed(2);
+}
+function prodGetCscAdjectival(rating) {
+  if (rating >= 4.5) return { label: 'Outstanding (O)', badge: 'badge-ok', color: '#15803d' };
+  if (rating >= 3.5) return { label: 'Very Satisfactory (VS)', badge: 'badge-ok', color: '#1d4ed8' };
+  if (rating >= 2.5) return { label: 'Satisfactory (S)', badge: 'badge-admonition', color: '#b45309' };
+  if (rating >= 1.5) return { label: 'Unsatisfactory (U)', badge: 'badge-warning', color: '#dc2626' };
+  return { label: 'Poor (P)', badge: 'badge-memo', color: '#b91c1c' };
+}
+function computeProductionScoresFromBackup(obj, sourceLabel) {
+  const rowsObj = (obj && obj.data && typeof obj.data === 'object' && !Array.isArray(obj.data)) ? obj.data : obj;
+  if (!rowsObj || typeof rowsObj !== 'object' || Array.isArray(rowsObj)) {
+    throw new Error('Invalid PCIC-Local JSON (expected shared-data.json or backup JSON)');
+  }
+  const byTerritory = {};
+  let validCount = 0;
+  Object.values(rowsObj).forEach(r => {
+    if (!r || typeof r !== 'object' || !r.underwriter) return;
+    const uw = String(r.underwriter).trim();
+    if (!uw || uw === '(Unassigned)') return;
+    validCount++;
+    if (!byTerritory[uw]) {
+      byTerritory[uw] = { lgus:0, totalFarmers:0, totalFarmers25:0, gps2026:0, gps2025:0, cfidp26:0, cfidp25:0, adss26:0, adss25:0, agriAgra:0, agriAgra25:0, regular:0, regular25:0 };
+    }
+    const t = byTerritory[uw];
+    t.lgus++;
+    const sCrop = (r.rice||0)+(r.corn||0)+(r.hvc||0)+(r.fsh||0)+(r.liv||0)+(r.nca||0);
+    t.totalFarmers += (sCrop > 0 || !r.totalFarmers) ? sCrop : (r.totalFarmers||0);
+    t.totalFarmers25 += prodEffFarmersTgt(r);
+    t.gps2026 += (r.gps2026||0); t.gps2025 += (r.gps2025||0);
+    t.cfidp26 += (r.cfidp26||0); t.cfidp25 += (r.cfidp25||0);
+    t.adss26 += (r.adss26||0);   t.adss25 += (r.adss25||0);
+    t.agriAgra += (r.agriAgra||0); t.agriAgra25 += (r.agriAgra25||0);
+    t.regular += (r.regular||0); t.regular25 += (r.regular25||0);
+  });
+  if (!validCount) throw new Error('No municipality underwriter records found in JSON');
+
+  const terrEntries = Object.keys(byTerritory).map(uw => {
+    const t = byTerritory[uw];
+    t.totalPct = prodPctOf(t.totalFarmers, t.totalFarmers25);
+    t.gpsPct = prodPctOf(t.gps2026, t.gps2025);
+    t.cfidpPct = prodPctOf(t.cfidp26, t.cfidp25);
+    t.adssPct = prodPctOf(t.adss26, t.adss25);
+    t.agriAgraPct = (t.agriAgra25 > 0) ? prodPctOf(t.agriAgra, t.agriAgra25) : prodUnmeasuredPct(t.agriAgra);
+    t.regularPct = (t.regular25 > 0) ? prodPctOf(t.regular, t.regular25) : prodUnmeasuredRegular(t.regular);
+    const hasAny = (t.totalFarmers25>0)||(t.gps2025>0)||(t.cfidp25>0)||(t.adss25>0)||(t.agriAgra25>0)||(t.regular25>0)||(t.totalFarmers>0)||(t.gps2026>0)||(t.cfidp26>0)||(t.adss26>0)||(t.agriAgra>0)||(t.regular>0);
+    const staff = /\(Asst:/i.test(uw) ? 2 : 1;
+    const overallPct = hasAny ? +prodCalcOverall(t).toFixed(1) : 0;
+    const baseIpcr = hasAny ? prodCalcIpcrScore(t) : null;
+    return {
+      uw, t, hasAny, staff, overallPct, baseIpcr,
+      tgtFPerStaff: (t.totalFarmers25 || 0) / staff,
+      tgtGPerStaff: (t.gps2025 || 0) / staff
+    };
+  });
+  const activeEntries = terrEntries.filter(e => e.tgtFPerStaff > 0 || e.tgtGPerStaff > 0);
+  const avgF = activeEntries.length ? activeEntries.reduce((s, e) => s + e.tgtFPerStaff, 0) / activeEntries.length : 0;
+  const avgG = activeEntries.length ? activeEntries.reduce((s, e) => s + e.tgtGPerStaff, 0) / activeEntries.length : 0;
+
+  const terrScores = {};
+  terrEntries.forEach(e => {
+    const fRatio = avgF > 0 ? (e.tgtFPerStaff / avgF) : 0;
+    const gRatio = avgG > 0 ? (e.tgtGPerStaff / avgG) : 0;
+    const workloadIndex = (avgF > 0 || avgG > 0) ? +((0.5 * fRatio) + (0.5 * gRatio)).toFixed(2) : 1.00;
+    const wlTier = e.tgtFPerStaff >= 12000 ? 'heavy' : (e.tgtFPerStaff >= 5000 ? 'medium' : 'light');
+    const wlTierLabel = wlTier === 'heavy' ? 'Heavy' : (wlTier === 'medium' ? 'Medium' : 'Light');
+    const wlBonus = (e.hasAny && workloadIndex > 1.0)
+      ? +Math.min(0.35, (Math.min(1, Math.log2(workloadIndex) / 2) * Math.min(1, Math.max(0, e.overallPct / 100)) * 0.40)).toFixed(2)
+      : 0;
+    const fairIpcr = e.baseIpcr !== null ? +Math.min(5.00, e.baseIpcr + wlBonus).toFixed(2) : null;
+    terrScores[e.uw] = {
+      pct: e.hasAny ? e.overallPct : null,
+      baseIpcr: e.baseIpcr,
+      wlBonus,
+      ipcr: fairIpcr,
+      staff: e.staff,
+      tgtFPerStaff: Math.round(e.tgtFPerStaff),
+      tgtGPerStaff: +e.tgtGPerStaff.toFixed(2),
+      workloadIndex,
+      wlTier,
+      wlTierLabel,
+      lgus: e.t.lgus,
+      farmers: Math.round(e.t.totalFarmers),
+      territory: e.uw
+    };
+  });
+
+  const scores = {};
+  PROD_UW_ROSTER.forEach(u => {
+    let key = u.territory;
+    if (!terrScores[key]) {
+      const m = Object.keys(terrScores).find(k => k.toLowerCase().includes(u.name.toLowerCase()));
+      if (m) key = m;
+    }
+    if (terrScores[key] && terrScores[key].ipcr !== null) {
+      scores[u.code] = {
+        pct: terrScores[key].pct,
+        baseIpcr: terrScores[key].baseIpcr,
+        wlBonus: terrScores[key].wlBonus,
+        ipcr: terrScores[key].ipcr,
+        staff: terrScores[key].staff,
+        tgtFPerStaff: terrScores[key].tgtFPerStaff,
+        tgtGPerStaff: terrScores[key].tgtGPerStaff,
+        workloadIndex: terrScores[key].workloadIndex,
+        wlTier: terrScores[key].wlTier,
+        wlTierLabel: terrScores[key].wlTierLabel,
+        lgus: terrScores[key].lgus,
+        farmers: terrScores[key].farmers,
+        territory: key,
+        role: u.role
+      };
+    }
+  });
+  return {
+    scores,
+    source: sourceLabel || 'shared-data.json',
+    exportedAt: (obj && obj.exportedAt) || new Date().toISOString()
+  };
+}
+function triggerProdJsonImport() {
+  const inp = document.getElementById('prodJsonInput');
+  if (inp) inp.click();
+}
+function handleProdJsonFile(e) {
+  const file = e && e.target && e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function () {
+    try {
+      const obj = JSON.parse(String(reader.result || ''));
+      const res = computeProductionScoresFromBackup(obj, file.name);
+      prodScoreCache = res;
+      saveCloudState('GLOBAL', 'prod_scores', res);
+      showToast('Saved Production Scores to Google Sheet (AppState) for ' + Object.keys(res.scores).length + ' underwriters');
+      renderRatingAssessment();
+    } catch (err) {
+      showToast('Import failed: ' + (err.message || err));
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+async function syncProdScoreFromUrl() {
+  const url = prompt('Enter the hosted URL of PCIC-Local shared-data.json (e.g., https://szhadow41.github.io/.../shared-data.json):', savedProdUrl || '');
+  if (!url || !url.trim()) return;
+  const cleanUrl = url.trim();
+  savedProdUrl = cleanUrl;
+  saveCloudState('GLOBAL', 'prod_url', cleanUrl);
+  try {
+    const resp = await fetch(cleanUrl + (cleanUrl.includes('?') ? '&' : '?') + 'v=' + Date.now());
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const obj = await resp.json();
+    const res = computeProductionScoresFromBackup(obj, 'Live URL');
+    prodScoreCache = res;
+    saveCloudState('GLOBAL', 'prod_scores', res);
+    showToast('Synced & saved Production Scores to Google Sheet (AppState) for ' + Object.keys(res.scores).length + ' underwriters');
+    renderRatingAssessment();
+  } catch (err) {
+    showToast('URL Sync failed: ' + (err.message || err));
+  }
+}
+function clearProdScores() {
+  if (!confirm('Remove imported Production Scores from Google Sheet (AppState)?')) return;
+  prodScoreCache = null;
+  ratingWlFilter = 'all';
+  deleteCloudState('GLOBAL', 'prod_scores');
+  renderRatingAssessment();
+  showToast('Production scores cleared from AppState');
+}
+function setRatingWlFilter(tier) {
+  ratingWlFilter = tier || 'all';
+  renderRatingAssessment();
+}
+function toggleRatingSortMode() {
+  ratingSortMode = (ratingSortMode === 'combined') ? 'spms' : 'combined';
+  renderRatingAssessment();
+}
+let lastRatingRows = [];
+let lastRatingPeriodKey = '';
+let lastRatingPeriodObj = null;
+function ratingPeriodOptions() {
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const Q_MONTHS = {
+    1: [MON[0], MON[1], MON[2]],
+    2: [MON[3], MON[4], MON[5]],
+    3: [MON[6], MON[7], MON[8]],
+    4: [MON[9], MON[10], MON[11]]
+  };
+  const Q_LABELS = { 1: '1st Quarter', 2: '2nd Quarter', 3: '3rd Quarter', 4: '4th Quarter' };
+  const Q_RANGE  = { 1: 'Jan–Mar', 2: 'Apr–Jun', 3: 'Jul–Sep', 4: 'Oct–Dec' };
+  const now = new Date();
+  const curYear = Math.max(2026, now.getFullYear());
+  const curQ = now.getFullYear() > 2026 ? (Math.floor(now.getMonth() / 3) + 1) : Math.max(3, Math.floor(now.getMonth() / 3) + 1);
+  const list = [];
+  for (let y = curYear; y >= 2026; y--) {
+    const maxQ = (y === curYear) ? curQ : 4;
+    const minQ = (y === 2026) ? 3 : 1;
+    if (maxQ >= 4 && minQ <= 3) {
+      const q3m = Q_MONTHS[3].map(m => m + ' ' + y);
+      const q4m = Q_MONTHS[4].map(m => m + ' ' + y);
+      list.push({
+        key: y + '-S2',
+        label: '2nd Semester ' + y + ' (Q3 + Q4: Jul–Dec)',
+        isUnified: true,
+        subQuarters: [
+          { key: y + '-Q3', short: 'Q3', label: Q_LABELS[3] + ' ' + y + ' (' + Q_RANGE[3] + ')', months: q3m },
+          { key: y + '-Q4', short: 'Q4', label: Q_LABELS[4] + ' ' + y + ' (' + Q_RANGE[4] + ')', months: q4m }
+        ],
+        months: q3m.concat(q4m)
+      });
+    }
+    if (y > 2026 && maxQ >= 2 && minQ <= 1) {
+      const q1m = Q_MONTHS[1].map(m => m + ' ' + y);
+      const q2m = Q_MONTHS[2].map(m => m + ' ' + y);
+      list.push({
+        key: y + '-S1',
+        label: '1st Semester ' + y + ' (Q1 + Q2: Jan–Jun)',
+        isUnified: true,
+        subQuarters: [
+          { key: y + '-Q1', short: 'Q1', label: Q_LABELS[1] + ' ' + y + ' (' + Q_RANGE[1] + ')', months: q1m },
+          { key: y + '-Q2', short: 'Q2', label: Q_LABELS[2] + ' ' + y + ' (' + Q_RANGE[2] + ')', months: q2m }
+        ],
+        months: q1m.concat(q2m)
+      });
+    }
+    for (let q = maxQ; q >= minQ; q--) {
+      list.push({
+        key: y + '-Q' + q,
+        label: Q_LABELS[q] + ' ' + y + ' (' + Q_RANGE[q] + ')',
+        isUnified: false,
+        months: Q_MONTHS[q].map(m => m + ' ' + y)
+      });
+    }
+  }
+  return list;
+}
+function calcSpmsFromScore(score) {
+  const sc = +Number(score || 1).toFixed(2);
+  if (sc >= 4.5) return { score: sc, label: 'Outstanding', code: 'O', color: 'var(--brand-deep)', badgeClass: 'badge-ok' };
+  if (sc >= 3.5) return { score: sc, label: 'Very Satisfactory', code: 'VS', color: '#b45309', badgeClass: 'badge-admonition' };
+  if (sc >= 2.5) return { score: sc, label: 'Satisfactory', code: 'S', color: '#c2410c', badgeClass: 'badge-reprimand' };
+  if (sc >= 1.5) return { score: sc, label: 'Unsatisfactory', code: 'US', color: '#dc2626', badgeClass: 'badge-warning' };
+  return { score: sc, label: 'Poor', code: 'P', color: '#b91c1c', badgeClass: 'badge-memo' };
+}
+function exportRating5050CSV() {
+  if (!lastRatingRows.length) { showToast('No rating data loaded'); return; }
+  const subCols = (lastRatingPeriodObj && lastRatingPeriodObj.isUnified && lastRatingPeriodObj.subQuarters) ? lastRatingPeriodObj.subQuarters : [];
+  const hdr = ['Rank','Code','Underwriter','Role','Staff','Workload Tier','Workload Index','Target Farmers/Staff','Production Overall %','Base IPCR','Workload Bonus','Fair IPCR (70%)','IPCR Adjectival',...subCols.map(sq => sq.short + ' Compliance SPMS'),'Report Compliance Rating (30%)','Report Compliance Infraction Pts','Final Rating (70/30)','Final CSC Adjectival'];
+  const lines = [hdr.join(',')];
+  lastRatingRows.forEach(u => {
+    const meta = PROD_ROSTER_BY_CODE[u.underwriter] || { name: u.underwriter, role: 'Lead' };
+    const subVals = subCols.map(sq => {
+      const b = (u.subBreakdown || []).find(x => x.short === sq.short);
+      return b ? b.score.toFixed(2) : '';
+    });
+    lines.push([
+      u.rank, u.underwriter, '"' + meta.name.replace(/"/g, '""') + '"', meta.role, u.staff || 1,
+      u.wlTierLabel || '', u.workloadIndex !== null && u.workloadIndex !== undefined ? u.workloadIndex.toFixed(2) + 'x' : '',
+      u.tgtFPerStaff !== null && u.tgtFPerStaff !== undefined ? u.tgtFPerStaff : '',
+      u.prodPct !== null ? u.prodPct.toFixed(1) + '%' : '',
+      u.baseIpcr !== null && u.baseIpcr !== undefined ? u.baseIpcr.toFixed(2) : '',
+      u.wlBonus > 0 ? '+' + u.wlBonus.toFixed(2) : '0.00',
+      u.ipcrScore !== null ? u.ipcrScore.toFixed(2) : '',
+      '"' + (u.ipcrAdj ? u.ipcrAdj.label : '') + '"',
+      ...subVals,
+      u.spms.score.toFixed(2), u.totalPoints,
+      u.finalScore !== null ? u.finalScore.toFixed(2) : '',
+      '"' + (u.finalAdj ? u.finalAdj.label : '') + '"'
+    ].join(','));
+  });
+  const blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'PCIC_Final_Rating_70_30_' + (lastRatingPeriodKey || 'report') + '.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('Exported Final Rating (70/30) CSV');
+}
+
 function ratingPeriodChanged() {
   const sel = document.getElementById('ratingPeriodFilter');
   if (sel) ratingPeriod = sel.value;
@@ -2281,8 +2946,8 @@ function renderRatingAssessment() {
   const el = document.getElementById('ratingSection');
   if (!el) return;
 
-  const quarters = reportingQuarters();
-  if (!ratingPeriod || !quarters.some(q => q.key === ratingPeriod)) ratingPeriod = currentQuarterKey();
+  const quarters = ratingPeriodOptions();
+  if (!ratingPeriod || !quarters.some(q => q.key === ratingPeriod)) ratingPeriod = quarters[0].key;
   const selPeriod = quarters.find(q => q.key === ratingPeriod) || quarters[0];
   const selPeriodMonths = new Set(selPeriod.months);
 
@@ -2296,12 +2961,15 @@ function renderRatingAssessment() {
     return;
   }
   if (!compData.length) {
-    if (!compError) {
+    if (!compError && !compLoadedOnce) {
       loadComplianceData();
       el.innerHTML = head + '<p><span class="spin"></span>Loading rating and compliance data…</p>';
       return;
-    } else {
+    } else if (compError) {
       el.innerHTML = head + '<p>Could not load monthly sheets. Check your connection.</p><p><button onclick="reloadComplianceData()" style="font-size:12px;padding:4px 12px;border:1px solid #e2e8f0;border-radius:6px;background:#16a34a;color:#fff;cursor:pointer;font-family:inherit;">Reconnect</button></p>';
+      return;
+    } else {
+      el.innerHTML = head + '<p style="color:var(--muted);">No submitted entries found yet for this period.</p>';
       return;
     }
   }
@@ -2428,12 +3096,54 @@ function renderRatingAssessment() {
     u.late += g.late;
   });
 
+  const hasProd = !!(prodScoreCache && prodScoreCache.scores && Object.keys(prodScoreCache.scores).length);
+
   Object.values(uwMap).forEach(u => {
     u.totalPoints = u.nonDecPoints + u.commodity + u.overlong + u.dupe + u.late;
-    u.spms = calcSpmsRating(u.totalPoints);
+    if (selPeriod.isUnified && Array.isArray(selPeriod.subQuarters) && selPeriod.subQuarters.length) {
+      u.subBreakdown = selPeriod.subQuarters.map(sq => {
+        const sqSet = new Set(sq.months);
+        let sqPts = 0;
+        Object.values(groups).filter(g => g.underwriter === u.underwriter && sqSet.has(g.month)).forEach(g => {
+          const isPast = mval(g.month) < curMVal;
+          sqPts += calcNonDecPoints(g.nonDec, isPast) + g.commodity + g.overlong + g.dupe + g.late;
+        });
+        const sp = calcSpmsRating(sqPts);
+        return { short: sq.short, key: sq.key, pts: sqPts, score: sp.score, code: sp.code, label: sp.label };
+      });
+      const avgSp = u.subBreakdown.reduce((s, b) => s + b.score, 0) / u.subBreakdown.length;
+      u.spms = calcSpmsFromScore(avgSp);
+      u.standingPoints = Math.round(u.totalPoints / u.subBreakdown.length);
+    } else {
+      u.subBreakdown = [];
+      u.spms = calcSpmsRating(u.totalPoints);
+      u.standingPoints = u.totalPoints;
+    }
+    const pRec = hasProd ? prodScoreCache.scores[u.underwriter] : null;
+    u.prodPct = (pRec && pRec.pct !== null && pRec.pct !== undefined) ? +pRec.pct : null;
+    u.baseIpcr = (pRec && pRec.baseIpcr !== null && pRec.baseIpcr !== undefined) ? +pRec.baseIpcr : ((pRec && pRec.ipcr !== null && pRec.ipcr !== undefined) ? +pRec.ipcr : null);
+    u.wlBonus = (pRec && pRec.wlBonus) ? +pRec.wlBonus : 0;
+    u.ipcrScore = (pRec && pRec.ipcr !== null && pRec.ipcr !== undefined) ? +pRec.ipcr : null;
+    u.staff = (pRec && pRec.staff) ? pRec.staff : 1;
+    u.tgtFPerStaff = (pRec && pRec.tgtFPerStaff !== undefined) ? pRec.tgtFPerStaff : null;
+    u.tgtGPerStaff = (pRec && pRec.tgtGPerStaff !== undefined) ? pRec.tgtGPerStaff : null;
+    u.workloadIndex = (pRec && pRec.workloadIndex !== undefined) ? +pRec.workloadIndex : null;
+    u.wlTier = (pRec && pRec.wlTier) ? pRec.wlTier : null;
+    u.wlTierLabel = (pRec && pRec.wlTierLabel) ? pRec.wlTierLabel : '';
+    u.ipcrAdj = u.ipcrScore !== null ? prodGetCscAdjectival(u.ipcrScore) : null;
+    u.prodRole = pRec ? pRec.role : (PROD_ROSTER_BY_CODE[u.underwriter] ? PROD_ROSTER_BY_CODE[u.underwriter].role : 'Lead');
+    u.prodTerritory = pRec ? pRec.territory : '';
+    u.finalScore = (u.ipcrScore !== null) ? +((u.ipcrScore * 0.70) + (u.spms.score * 0.30)).toFixed(2) : null;
+    u.finalAdj = u.finalScore !== null ? prodGetCscAdjectival(u.finalScore) : null;
   });
 
+  const sortByCombined = hasProd && ratingSortMode === 'combined';
   const urows = Object.values(uwMap).sort((a, b) => {
+    if (sortByCombined) {
+      const ca = a.finalScore !== null ? a.finalScore : -1;
+      const cb = b.finalScore !== null ? b.finalScore : -1;
+      if (cb !== ca) return cb - ca;
+    }
     // 1. Highest SPMS score first (5.00 -> 1.00)
     if (b.spms.score !== a.spms.score) return b.spms.score - a.spms.score;
     // 2. Fewest infraction points first (0 pts -> higher)
@@ -2450,12 +3160,16 @@ function renderRatingAssessment() {
   urows.forEach((u, idx) => {
     if (idx > 0) {
       const prev = urows[idx - 1];
-      if (prev.spms.score !== u.spms.score || prev.totalPoints !== u.totalPoints) {
-        currentRatingRank = idx + 1;
-      }
+      const tied = sortByCombined
+        ? (prev.finalScore === u.finalScore)
+        : (prev.spms.score === u.spms.score && prev.totalPoints === u.totalPoints);
+      if (!tied) currentRatingRank = idx + 1;
     }
     u.rank = currentRatingRank;
   });
+  lastRatingRows = urows;
+  lastRatingPeriodKey = selPeriod.key;
+  lastRatingPeriodObj = selPeriod;
 
   // Compute summary stats
   const totalDays = urows.reduce((s, u) => s + u.days, 0);
@@ -2464,62 +3178,146 @@ function renderRatingAssessment() {
   const avgScore = urows.length ? (urows.reduce((s, u) => s + u.spms.score, 0) / urows.length) : 5.00;
   const compliantCount = urows.filter(u => u.totalPoints === 0).length;
   const actionCount = urows.length - compliantCount;
+  const finalRows = urows.filter(u => u.finalScore !== null);
+  const avgIpcr = finalRows.length ? (finalRows.reduce((s, u) => s + u.ipcrScore, 0) / finalRows.length) : null;
+  const avgFinal = finalRows.length ? (finalRows.reduce((s, u) => s + u.finalScore, 0) / finalRows.length) : null;
+  const avgFinalAdj = avgFinal !== null ? prodGetCscAdjectival(avgFinal) : null;
+  const cscPassCount = finalRows.filter(u => u.finalScore >= 2.50).length;
 
   let html = head;
+
+  // Final Rating (70% Fair IPCR / 30% Report Compliance) Control Bar
+  const hasWlMeta = hasProd && urows.some(u => u.wlTier);
+  const heavyCount = urows.filter(u => u.wlTier === 'heavy').length;
+  const medCount = urows.filter(u => u.wlTier === 'medium').length;
+  const lightCount = urows.filter(u => u.wlTier === 'light').length;
+  const displayRows = (hasWlMeta && ratingWlFilter !== 'all') ? urows.filter(u => u.wlTier === ratingWlFilter) : urows;
+
+  html += '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;margin:10px 0 14px;background:var(--card-subtle);border:1px solid var(--line);border-radius:8px;">';
+  html += '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;">';
+  html += '<strong style="color:var(--ink);">⭐ Final Rating (70% Fair IPCR / 30% Report Compliance):</strong>';
+  if (hasProd) {
+    html += `<span class="badge-status badge-ok">✓ ${escHtml(prodScoreCache.source)} (${Object.keys(prodScoreCache.scores).length} UWs${prodScoreCache.exportedAt ? ' · ' + String(prodScoreCache.exportedAt).slice(0, 10) : ''})</span>`;
+    if (!hasWlMeta) {
+      html += '<span class="badge-status badge-admonition">Re-import shared-data.json to enable Workload Bonus &amp; Tiers</span>';
+    }
+  } else {
+    html += '<span class="badge-status badge-admonition">Import <code>shared-data.json</code> from PCIC-Local to calculate Final Rating</span>';
+  }
+  html += '</div>';
+  html += '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">';
+  html += '<button type="button" onclick="triggerProdJsonImport()" style="font-size:11px;padding:4px 10px;border:none;border-radius:6px;background:var(--brand);color:#fff;font-weight:600;cursor:pointer;font-family:inherit;">📂 Import shared-data.json</button>';
+  html += '<button type="button" onclick="syncProdScoreFromUrl()" style="font-size:11px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-weight:600;cursor:pointer;font-family:inherit;">🌐 Sync Live URL</button>';
+  if (hasProd) {
+    html += `<button type="button" onclick="toggleRatingSortMode()" style="font-size:11px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--brand-dark);font-weight:600;cursor:pointer;font-family:inherit;">Sort: ${sortByCombined ? 'Final Rating' : 'Report Compliance'}</button>`;
+    html += '<button type="button" onclick="exportRating5050CSV()" style="font-size:11px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-weight:600;cursor:pointer;font-family:inherit;">📤 Export Final Rating CSV</button>';
+    html += '<button type="button" onclick="clearProdScores()" style="font-size:11px;padding:4px 8px;border:1px solid #fecaca;border-radius:6px;background:#fef2f2;color:#b91c1c;font-weight:600;cursor:pointer;font-family:inherit;">✕</button>';
+  }
+  html += '</div></div>';
+
+  if (hasWlMeta) {
+    html += '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 12px;margin-bottom:12px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;font-size:11.5px;">';
+    html += '<span style="font-weight:700;color:var(--muted);">⚖️ Peer Workload Tier (Target Farmers / Staff):</span>';
+    html += '<div style="display:flex;gap:5px;flex-wrap:wrap;">';
+    html += `<button type="button" class="wl-filter-btn${ratingWlFilter === 'all' ? ' active' : ''}" onclick="setRatingWlFilter('all')">All Tiers (${urows.length})</button>`;
+    html += `<button type="button" class="wl-filter-btn${ratingWlFilter === 'heavy' ? ' active' : ''}" onclick="setRatingWlFilter('heavy')">🔴 Heavy ≥12k (${heavyCount})</button>`;
+    html += `<button type="button" class="wl-filter-btn${ratingWlFilter === 'medium' ? ' active' : ''}" onclick="setRatingWlFilter('medium')">🟡 Medium 5k–12k (${medCount})</button>`;
+    html += `<button type="button" class="wl-filter-btn${ratingWlFilter === 'light' ? ' active' : ''}" onclick="setRatingWlFilter('light')">🟢 Light &lt;5k (${lightCount})</button>`;
+    html += '</div></div>';
+  }
 
   // KPI summary cards
   html += '<div class="kpi-grid" style="margin-bottom:18px;">';
   html += `<div class="kpi-card"><div class="kpi-label">👥 Underwriters Assessed</div><div class="kpi-value">${urows.length}</div><div class="kpi-sub">Total under evaluation</div></div>`;
-  html += `<div class="kpi-card"><div class="kpi-label">🌟 Average SPMS Rating</div><div class="kpi-value" style="color:var(--brand-dark);">${avgScore.toFixed(2)} <span style="font-size:13px;color:var(--muted);font-weight:normal;">/ 5.00</span></div><div class="kpi-sub">Quarterly regional index</div></div>`;
-  html += `<div class="kpi-card"><div class="kpi-label">🟢 100% Compliant</div><div class="kpi-value" style="color:#16a34a;">${compliantCount}</div><div class="kpi-sub">${((compliantCount / (urows.length || 1)) * 100).toFixed(0)}% with zero infractions</div></div>`;
-  html += `<div class="kpi-card"><div class="kpi-label">⚠️ Actionable Infractions</div><div class="kpi-value" style="color:${actionCount > 0 ? '#dc2626' : 'var(--muted)'};">${actionCount}</div><div class="kpi-sub">Underwriters with deductions</div></div>`;
+  html += `<div class="kpi-card"><div class="kpi-label">🌟 Report Compliance (30%)</div><div class="kpi-value" style="color:var(--brand-dark);">${avgScore.toFixed(2)} <span style="font-size:13px;color:var(--muted);font-weight:normal;">/ 5.00</span></div><div class="kpi-sub">${escHtml(selPeriod.label)}</div></div>`;
+  if (hasProd && avgFinal !== null) {
+    html += `<div class="kpi-card"><div class="kpi-label">⭐ Regional Final Rating</div><div class="kpi-value" style="color:${avgFinalAdj.color};">${avgFinal.toFixed(2)} <span style="font-size:13px;color:var(--muted);font-weight:normal;">/ 5.00</span></div><div class="kpi-sub">Fair IPCR ${avgIpcr.toFixed(2)} (70%) · ${cscPassCount}/${finalRows.length} ≥2.50 (${avgFinalAdj.label})</div></div>`;
+  } else {
+    html += `<div class="kpi-card"><div class="kpi-label">🟢 100% Compliant</div><div class="kpi-value" style="color:#16a34a;">${compliantCount}</div><div class="kpi-sub">${((compliantCount / (urows.length || 1)) * 100).toFixed(0)}% with zero infractions</div></div>`;
+  }
+  html += `<div class="kpi-card"><div class="kpi-label">⚠️ Actionable Infractions</div><div class="kpi-value" style="color:${actionCount > 0 ? '#dc2626' : 'var(--muted)'};">${actionCount}</div><div class="kpi-sub">${compliantCount} Compliant · ${actionCount} with deductions</div></div>`;
   html += '</div>';
 
   // Main Assessment Table
   html += '<table style="margin-top:10px;"><thead><tr>';
   html += '<th style="text-align:center;width:60px;">Rank</th>';
   html += '<th style="text-align:left;">Underwriter</th>';
+  if (hasWlMeta) {
+    html += '<th style="text-align:center;">Load Tier</th>';
+  }
   html += '<th style="text-align:center;">Days Travelled <span style="display:block;font-size:10px;font-weight:normal;color:var(--muted);">(Context only)</span></th>';
   html += '<th style="text-align:center;">Farmers Assisted <span style="display:block;font-size:10px;font-weight:normal;color:var(--muted);">(Context only)</span></th>';
   html += '<th style="text-align:center;">Total Points</th>';
-  html += '<th style="text-align:left;">SPMS Rating (1.00&ndash;5.00)</th>';
-  html += '<th style="text-align:center;">Assessment Status</th>';
+  html += '<th style="text-align:left;">Report Compliance (30%)</th>';
+  if (hasProd) {
+    html += '<th style="text-align:center;">Fair IPCR (70%)</th>';
+    html += '<th style="text-align:center;">Final Rating (/5.00)</th>';
+    html += '<th style="text-align:center;">CSC Adjectival</th>';
+  }
+  html += '<th style="text-align:center;">Compliance Status</th>';
   html += '<th style="text-align:left;min-width:240px;">Cause of Rating (Audit Justification)</th>';
   html += '</tr></thead><tbody>';
 
-  urows.forEach(u => {
+  displayRows.forEach(u => {
     let rankBadge = '';
     if (u.rank === 1) rankBadge = '<span class="badge-status badge-ok" style="font-weight:700;padding:2px 8px;">🥇 #1</span>';
     else if (u.rank === 2) rankBadge = '<span class="badge-status" style="background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;font-weight:700;padding:2px 8px;">🥈 #2</span>';
     else if (u.rank === 3) rankBadge = '<span class="badge-status" style="background:#fef3c7;color:#92400e;border:1px solid #fde68a;font-weight:700;padding:2px 8px;">🥉 #3</span>';
     else rankBadge = `<span style="font-weight:600;color:var(--muted);font-size:12px;">#${u.rank}</span>`;
 
+    const meta = PROD_ROSTER_BY_CODE[u.underwriter];
+    const staffLabel = u.staff === 2 ? '2-Staff' : 'Solo';
+    const nameSub = meta ? `<span style="display:block;font-size:10.5px;color:var(--muted);font-weight:500;">${escHtml(meta.name)}${meta.role === 'Asst' ? ' (Asst · 2-Staff)' : (u.staff === 2 ? ' (Lead · 2-Staff)' : '')}</span>` : '';
+
     html += `<tr>`;
     html += `<td style="text-align:center;">${rankBadge}</td>`;
-    html += `<td class="left"><strong>${escHtml(u.underwriter)}</strong></td>`;
+    html += `<td class="left"><strong>${escHtml(u.underwriter)}</strong>${nameSub}</td>`;
+    if (hasWlMeta) {
+      const wlDot = u.wlTier === 'heavy' ? '🔴' : (u.wlTier === 'medium' ? '🟡' : '🟢');
+      html += `<td style="text-align:center;">${u.wlTier ? `<span class="wl-pill ${u.wlTier}">${wlDot} ${escHtml(u.wlTierLabel)} · ${u.workloadIndex.toFixed(2)}×</span><span style="display:block;font-size:10px;color:var(--muted);margin-top:2px;">${u.tgtFPerStaff !== null ? u.tgtFPerStaff.toLocaleString() + ' F' : '—'} · ${staffLabel}</span>` : '<span style="color:var(--muted);">—</span>'}</td>`;
+    }
     html += `<td style="text-align:center;"><strong>${u.days}</strong> <span style="font-size:11px;color:var(--muted);">day${u.days === 1 ? '' : 's'}</span></td>`;
     html += `<td style="text-align:center;"><strong>${u.farmers.toLocaleString()}</strong> <span style="font-size:11px;color:var(--muted);">farmers</span></td>`;
     html += `<td style="text-align:center;"><strong>${u.totalPoints}</strong></td>`;
-    html += `<td class="left"><strong style="font-size:13px;color:${u.spms.color};">${u.spms.score.toFixed(2)}</strong> <span style="font-size:11px;color:var(--muted);">${u.spms.label} (${u.spms.code})</span></td>`;
-    html += `<td style="text-align:center;">${assessAdminStatus(u.totalPoints)}</td>`;
-    html += `<td class="left">${getCauseOfRating(u)}</td>`;
+    const subLine = (u.subBreakdown && u.subBreakdown.length)
+      ? `<span style="display:block;font-size:10px;font-weight:600;color:var(--brand-dark);">${u.subBreakdown.map(b => b.short + ': ' + b.score.toFixed(2)).join(' · ')}</span>`
+      : '';
+    html += `<td class="left"><strong style="font-size:13px;color:${u.spms.color};">${u.spms.score.toFixed(2)}</strong> <span style="font-size:11px;color:var(--muted);">/ 5.00</span>${subLine}<span style="display:block;font-size:10.5px;color:var(--muted);">${u.spms.label} (${u.spms.code})</span></td>`;
+    if (hasProd) {
+      const wlTag = u.wlBonus > 0 ? `<span class="wl-bonus-tag" title="Base IPCR ${u.baseIpcr.toFixed(2)} + ${u.wlBonus.toFixed(2)} Workload Difficulty Bonus">+${u.wlBonus.toFixed(2)} WL</span>` : '';
+      const baseNote = u.wlBonus > 0 ? `Base ${u.baseIpcr.toFixed(2)} + ${u.wlBonus.toFixed(2)} WL · ` : '';
+      html += `<td style="text-align:center;"><strong style="font-size:13px;color:${u.ipcrAdj ? u.ipcrAdj.color : 'var(--muted)'};">${u.ipcrScore !== null ? u.ipcrScore.toFixed(2) : '—'}</strong>${wlTag}${u.prodPct !== null ? `<span style="display:block;font-size:10.5px;color:var(--muted);">${baseNote}Prod ${u.prodPct.toFixed(1)}%</span>` : ''}</td>`;
+      html += `<td style="text-align:center;"><strong style="font-size:14px;color:${u.finalAdj ? u.finalAdj.color : 'var(--muted)'};">${u.finalScore !== null ? u.finalScore.toFixed(2) : '—'}</strong><span style="display:block;font-size:10.5px;color:var(--muted);">/ 5.00</span></td>`;
+      html += `<td style="text-align:center;">${u.finalAdj ? `<span class="badge-status ${u.finalAdj.badge}">${u.finalAdj.label}</span>` : '<span style="color:var(--muted);">—</span>'}</td>`;
+    }
+    html += `<td style="text-align:center;">${assessAdminStatus(u.standingPoints)}</td>`;
+    const subCauseHdr = (u.subBreakdown && u.subBreakdown.length)
+      ? `<div style="font-size:11px;color:var(--brand-dark);margin-bottom:4px;"><strong>Unified Avg:</strong> ${u.subBreakdown.map(b => b.short + ' ' + b.score.toFixed(2) + ' (' + b.pts + 'p)').join(' + ')} ÷ ${u.subBreakdown.length} = <strong>${u.spms.score.toFixed(2)}</strong></div>`
+      : '';
+    html += `<td class="left">${subCauseHdr}${getCauseOfRating(u)}</td>`;
     html += `</tr>`;
   });
 
   html += `<tr class="total-row">`;
-  html += `<td class="left" colspan="2"><strong>Regional Aggregate (${urows.length} UWs)</strong></td>`;
+  html += `<td class="left" colspan="${hasWlMeta ? 3 : 2}"><strong>Regional Aggregate (${urows.length} UWs)</strong></td>`;
   html += `<td style="text-align:center;"><strong>${totalDays}</strong> days</td>`;
   html += `<td style="text-align:center;"><strong>${totalFarmers.toLocaleString()}</strong> farmers</td>`;
   html += `<td style="text-align:center;"><strong>${totalPts}</strong> pts</td>`;
-  html += `<td class="left"><strong>Avg: ${avgScore.toFixed(2)}</strong></td>`;
+  html += `<td class="left"><strong>Avg: ${avgScore.toFixed(2)} / 5.00</strong></td>`;
+  if (hasProd) {
+    html += `<td style="text-align:center;"><strong>${avgIpcr !== null ? avgIpcr.toFixed(2) : '—'}</strong></td>`;
+    html += `<td style="text-align:center;"><strong>${avgFinal !== null ? avgFinal.toFixed(2) : '—'}</strong><span style="display:block;font-size:10.5px;font-weight:600;">/ 5.00</span></td>`;
+    html += `<td style="text-align:center;"><span style="font-size:11px;">${cscPassCount}/${finalRows.length} ≥2.50 S</span></td>`;
+  }
   html += `<td style="text-align:center;"><span style="font-size:11px;">${compliantCount} Compliant &middot; ${actionCount} Actionable</span></td>`;
   html += `<td class="left" style="font-size:11px;color:var(--muted);">&mdash;</td>`;
   html += `</tr>`;
   html += '</tbody></table>';
 
   // Notes box explaining rating scale and context metrics
-  html += '<div style="font-size:11px;color:var(--muted);margin-top:14px;line-height:1.6;border-top:1px dashed var(--line);padding-top:10px;"><strong>⚖️ Harmonized SPMS Rating &amp; Operational Context Policy:</strong>';
+  html += '<div style="font-size:11px;color:var(--muted);margin-top:14px;line-height:1.6;border-top:1px dashed var(--line);padding-top:10px;"><strong>⚖️ Harmonized SPMS Rating &amp; Workload Fairness Policy (70% Fair IPCR / 30% Report Compliance):</strong>';
   html += '<ul style="margin:4px 0 0 16px;padding:0;">';
+  html += '<li><strong>Option 1 — Additive Workload Bonus ("Do No Harm"):</strong> Territories with above-average per-staff targets (&gt;1.0× Regional Avg Farmers &amp; GPS per staff) earn a capped <strong>+0.00 to +0.35</strong> IPCR bonus scaled proportionally by accomplishment %, while smaller territories keep 100% of their earned CSC score with zero penalty. Inactive MFOs (0 target &amp; 0 actual) are dynamically normalized.</li>';
   html += '<li><strong>Civil Service / SPMS 5.00 Rating Scale:</strong> <strong>5.00 (Outstanding / O)</strong> = 0 infraction points; <strong>4.00&ndash;4.99 (Very Satisfactory / VS)</strong> = 1&ndash;3 points (Admonition); <strong>3.00&ndash;3.99 (Satisfactory / S)</strong> = 4&ndash;6 points (Reprimand); <strong>2.00&ndash;2.99 (Unsatisfactory / US)</strong> = 7&ndash;9 points (Written Warning); <strong>1.00 (Poor / P)</strong> = &ge;10 points (Memorandum).</li>';
   html += '<li><strong>Operational Context Independence:</strong> <em>Days Travelled</em> and <em>Farmers Assisted</em> reflect field output and operational reach. They are presented for administrative supervision and executive context only; they <strong>do not alter, penalize, or distort</strong> the objective compliance rating.</li>';
   html += '<li><strong>Subsequent Compliance (Late Submission):</strong> Submitting an overdue weekly report cures the 3-point <em>Unreported Travel</em> penalty and converts it to a standard <strong>1-point Late Report</strong> infraction. Submitting late is always preferred over non-reporting.</li>';
@@ -2591,12 +3389,13 @@ function renderDashboard() {
 // Google Sheets Sync
 async function fetchFromSheet() {
   const status = document.getElementById('saveStatus');
+  const keepDrafts = data.filter(r => !r._submitted && !isBlankRow(r));
   try {
     const resp = await fetch(APPS_SCRIPT_URL);
     const json = await resp.json();
     if (Array.isArray(json)) {
       if (json.length) {
-        data = json.map(r => {
+        const syncedRows = json.map(r => {
           const row = {...defaultRow};
           COLS.forEach(c => {
             let v = r[c.header] ?? '';
@@ -2608,24 +3407,30 @@ async function fetchFromSheet() {
           row._submitted = true;
           return {...row,_id:++rowIdCounter};
         }).filter(r => !isBlankRow(r));
+        data = keepDrafts.concat(syncedRows);
         autoTotalAll(); updateUwFilter(); render();
         sheetCache = {};
-        status.textContent='synced'; saveToLocal();
-        showToast('Loaded '+data.length+' row(s) from Google Sheets');
+        status.textContent='synced';
+        showToast('Loaded '+syncedRows.length+' row(s) from Google Sheets');
+        loadCloudState(getUserStateScope());
+        if (!compLoading) loadComplianceData();
       } else {
-        data = []; rowIdCounter = 0; localStorage.removeItem('acc_data');
+        data = keepDrafts;
+        if (!data.length) rowIdCounter = 0;
         updateUwFilter(); render();
         status.textContent='synced';
         showToast('Sheet is empty');
+        loadCloudState(getUserStateScope());
+        if (!compLoading) loadComplianceData();
       }
     } else {
-      data = []; rowIdCounter = 0; render(); updateUwFilter();
+      data = keepDrafts; render(); updateUwFilter();
       status.textContent='error';
       showToast('Unexpected response from sheet');
     }
   } catch(e) {
     status.textContent='offline';
-    data = []; rowIdCounter = 0; render();
+    data = keepDrafts; render();
     showToast('Could not connect to sheet');
   }
 }
@@ -2668,9 +3473,13 @@ async function submitRow(id) {
       body:JSON.stringify([obj])
     });
     row._submitted = true;
+    row.submittedAt = row.submittedAt || isoDate(new Date());
     sheetCache = {};
-    saveToLocal();
+    if (compData.length) compData = mergeTravelRows([row], compData);
+    saveToLocal(true);
     if (btn) { btn.textContent = 'Complete'; btn.classList.add('submitted'); btn.disabled = true; }
+    renderActionBanner();
+    updateTabBadges();
     showToast('Row submitted');
   } catch(e) {
     if (btn) { btn.disabled = false; btn.textContent = 'Submit'; }
@@ -2736,8 +3545,9 @@ function applyTheme(theme) {
 function toggleTheme() {
   const isDark = document.body.classList.contains('dark-mode');
   const next = isDark ? 'light' : 'dark';
-  try { localStorage.setItem('pcic_theme', next); } catch(e) {}
   applyTheme(next);
+  const sc = getUserStateScope();
+  if (sc) saveCloudState(sc, 'theme', next);
 }
 function switchTab(tabId) {
   if (tabId !== 'travel' && tabId !== 'compliance' && tabId !== 'rating') tabId = 'accomplishment';
@@ -2772,6 +3582,517 @@ function switchTab(tabId) {
   }
 }
 
+// ===== UNDERWRITER IDENTITY, STATUS BANNER, TAB BADGES & REMINDER COPY =====
+function uwDisplayOption(code) {
+  const meta = (typeof PROD_ROSTER_BY_CODE !== 'undefined' && PROD_ROSTER_BY_CODE[code]) ? PROD_ROSTER_BY_CODE[code] : null;
+  return meta && meta.name ? (code + ' — ' + meta.name) : code;
+}
+
+function populateMyUwDropdowns() {
+  const sorted = [...underwriters].sort();
+  const optsHtml = sorted.map(u => `<option value="${escHtml(u)}">${escHtml(uwDisplayOption(u))}</option>`).join('');
+  const hdrSel = document.getElementById('myUwSelect');
+  if (hdrSel) {
+    hdrSel.innerHTML = '<option value="">All Underwriters</option>' + optsHtml;
+    hdrSel.value = myUnderwriter || '';
+  }
+  const loginSel = document.getElementById('loginUw');
+  if (loginSel) {
+    loginSel.innerHTML = '<option value="">All Underwriters / Supervisor View</option>' + optsHtml;
+    loginSel.value = myUnderwriter || '';
+  }
+}
+
+function updateReminderBtnVisibility() {
+  const rbtn = document.getElementById('copyReminderBtn');
+  if (!rbtn) return;
+  rbtn.style.display = (sessionUser && (isAdmin() || !myUnderwriter)) ? '' : 'none';
+}
+
+function syncUwQueryParam(code) {
+  try {
+    if (!window.location || !window.location.protocol || !window.location.protocol.startsWith('http')) return;
+    if (!window.history || !window.history.replaceState) return;
+    const u = new URL(window.location.href);
+    if (code) u.searchParams.set('uw', code);
+    else u.searchParams.delete('uw');
+    window.history.replaceState(null, '', u.toString());
+  } catch (e) {}
+}
+
+function setMyUnderwriter(uw, silent, skipCloudLoad) {
+  if (draftSaveTimer && pendingDraftScope) {
+    flushDraftsToSheet(pendingDraftScope);
+  }
+  const clean = (uw && underwriters.includes(uw)) ? uw : '';
+  const prevUw = myUnderwriter;
+  myUnderwriter = clean;
+  try {
+    if (clean) sessionStorage.setItem('pcic_my_uw', clean);
+    else sessionStorage.removeItem('pcic_my_uw');
+  } catch (e) {}
+  syncUwQueryParam(clean);
+  const hdrSel = document.getElementById('myUwSelect');
+  if (hdrSel) hdrSel.value = clean;
+  const loginSel = document.getElementById('loginUw');
+  if (loginSel) loginSel.value = clean;
+  if (clean) {
+    travelUw = clean;
+    compUw = clean;
+  } else {
+    travelUw = 'ALL';
+    compUw = 'ALL';
+  }
+  updateReminderBtnVisibility();
+  renderActionBanner();
+  updateTabBadges();
+  const trvSec = document.getElementById('secTravel');
+  if (trvSec && trvSec.style.display !== 'none') renderTravelSummary();
+  const cmpSec = document.getElementById('secCompliance');
+  if (cmpSec && cmpSec.style.display !== 'none') renderCompliance();
+  if (!skipCloudLoad && (clean !== prevUw || !cloudStateReady)) {
+    loadCloudState(getUserStateScope());
+  }
+  if (!silent) {
+    showToast(clean ? ('Loaded Google Sheet state & reminders for ' + clean) : 'Switched to All Underwriters view');
+  }
+}
+
+function getNextTuesdayTarget() {
+  const now = new Date();
+  const day = now.getDay();
+  let daysToTuesday = (2 - day + 7) % 7;
+  if (daysToTuesday === 0) {
+    const targetTue = new Date(now);
+    targetTue.setHours(23, 59, 0, 0);
+    if (now >= targetTue) daysToTuesday = 7;
+  }
+  const target = new Date(now);
+  target.setDate(target.getDate() + daysToTuesday);
+  target.setHours(23, 59, 0, 0);
+  return target;
+}
+
+function formatDueCountdownShort() {
+  const target = getNextTuesdayTarget();
+  const diff = Math.max(0, target - new Date());
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  if (d > 0) return `${d}d ${h}h left`;
+  if (h > 0) return `${h}h ${m}m left`;
+  return `${m}m left`;
+}
+
+function getCombinedSubmittedRows() {
+  const localSub = data.filter(r => r._submitted && r.underwriter && r.startDate);
+  const cachedAll = [];
+  Object.keys(sheetCache).forEach(k => {
+    if (sheetCache[k] && Array.isArray(sheetCache[k].rows)) cachedAll.push(...sheetCache[k].rows);
+  });
+  const base = compData.length ? compData : cachedAll;
+  return mergeTravelRows(localSub, base);
+}
+
+function getEvaluatedMonthWeeks(year, mon) {
+  let weeks = getMonthCalendarWeeks(year, mon);
+  const dow = new Date(year, mon, 1).getDay();
+  const stubSize = dow === 0 ? 0 : 6 - dow;
+  if (dow === 4 && stubSize >= 3 && stubSize < 5 && weeks.length) {
+    weeks = weeks.slice(1);
+  }
+  return weeks;
+}
+
+function rowCoversWeek(r, w) {
+  if (!r || !r.startDate) return false;
+  const s = String(r.startDate).slice(0, 10);
+  const e = String(r.endDate || r.startDate).slice(0, 10);
+  return (s <= w.end && e >= w.start) || (Array.isArray(w.days) && w.days.includes(s));
+}
+
+function getUnderwriterStatusSummary(uw) {
+  const uwUpper = String(uw || '').trim().toUpperCase();
+  const submittedAll = getCombinedSubmittedRows();
+  const uwSub = submittedAll.filter(r => String(r.underwriter || '').trim().toUpperCase() === uwUpper);
+  const drafts = data.filter(r => !r._submitted && !isBlankRow(r) && (!r.underwriter || String(r.underwriter).trim().toUpperCase() === uwUpper));
+
+  const now = new Date();
+  const curYr = now.getFullYear();
+  const curMon = now.getMonth();
+  const MONS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const curMonthLabel = MONS[curMon] + ' ' + curYr;
+  const curWeeks = getEvaluatedMonthWeeks(curYr, curMon);
+
+  let currentWeekPending = null;
+  const curMonthMissing = [];
+  curWeeks.forEach(w => {
+    if (w.isFuture) return;
+    const hasRow = uwSub.some(r => rowCoversWeek(r, w));
+    if (!hasRow) {
+      if (w.isCurrent) currentWeekPending = w;
+      else if (w.isPast) curMonthMissing.push(w);
+    }
+  });
+
+  // Check closed past months in current quarter + actionable infractions (when compData is available)
+  const pastQuarterMissing = [];
+  let quarterInfractions = 0;
+  const quarters = reportingQuarters();
+  const curQObj = quarters.find(q => q.key === currentQuarterKey()) || quarters[0];
+  const curQMonths = curQObj ? new Set(curQObj.months) : new Set([curMonthLabel]);
+  const curMVal = curYr * 12 + curMon;
+  const hasMultiMonthData = compData.length > 0 || Object.keys(sheetCache).length > 0;
+
+  if (hasMultiMonthData && curQObj) {
+    const validMonths = sheetMonthOptions().filter(l => curQMonths.has(l));
+    validMonths.forEach(label => {
+      const isPastM = mval(label) < curMVal;
+      if (!isPastM) return;
+      const parts = label.split(' ');
+      const yr = +parts[1], mi = MON_IDX[parts[0]];
+      const wks = getEvaluatedMonthWeeks(yr, mi);
+      wks.forEach(w => {
+        if (w.isFuture || w.isCurrent) return;
+        if (!uwSub.some(r => rowCoversWeek(r, w))) {
+          pastQuarterMissing.push({ month: label, label: w.label, start: w.start, end: w.end });
+        }
+      });
+    });
+
+    // Count compliance findings for current quarter
+    const COMMODITIES = ['rice', 'corn', 'hvc', 'liv', 'fsh', 'nci', 'tip'];
+    const norm = (v, fold) => { const s = (v && String(v).trim()) || ''; return fold ? s.toUpperCase() : s; };
+    const dupeCounts = {};
+    uwSub.forEach(r => {
+      const m = getMonth(r.startDate);
+      if (!curQMonths.has(m)) return;
+      if (isLate(r.startDate, r.submittedAt)) quarterInfractions++;
+      if (!isNoTravel(r.travelOrder)) {
+        if (!COMMODITIES.some(k => r[k])) quarterInfractions++;
+        if (daysTraveled(r.startDate, r.endDate) > 5) quarterInfractions++;
+        const dk = norm(r.travelOrder) + '|' + norm(r.startDate) + '|' + norm(r.endDate) + '|' + norm(r.venue, true) + '|' + norm(r.agency, true) + '|' + norm(r.purpose, true) + '|' + norm(r.contact, true);
+        dupeCounts[dk] = (dupeCounts[dk] || 0) + 1;
+      }
+    });
+    Object.values(dupeCounts).forEach(n => { if (n > 1) quarterInfractions += (n - 1); });
+    if (curMonthMissing.length >= 2) quarterInfractions += curMonthMissing.length;
+    quarterInfractions += pastQuarterMissing.length;
+  }
+
+  return {
+    uw: uw,
+    curMonthLabel: curMonthLabel,
+    curQLabel: curQObj ? curQObj.label : curMonthLabel,
+    drafts: drafts,
+    currentWeekPending: currentWeekPending,
+    curMonthMissing: curMonthMissing,
+    isGraceActive: curMonthMissing.length === 1,
+    pastQuarterMissing: pastQuarterMissing,
+    quarterInfractions: quarterInfractions,
+    hasMultiMonthData: hasMultiMonthData
+  };
+}
+
+function getRegionalPendingSummary() {
+  const submittedAll = getCombinedSubmittedRows();
+  const now = new Date();
+  const curYr = now.getFullYear();
+  const curMon = now.getMonth();
+  const MONS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const curMonthLabel = MONS[curMon] + ' ' + curYr;
+  const weeks = getEvaluatedMonthWeeks(curYr, curMon);
+  const pastWeeks = weeks.filter(w => w.isPast);
+  const currentWeek = weeks.find(w => w.isCurrent) || null;
+  const dow = now.getDay();
+
+  // On Mon/Tue, prioritize the most recently completed week (due Tuesday 11:59 PM) if present; otherwise current week
+  let targetWeek = null;
+  if ((dow === 1 || dow === 2) && pastWeeks.length) {
+    targetWeek = pastWeeks[pastWeeks.length - 1];
+  } else if (currentWeek) {
+    targetWeek = currentWeek;
+  } else if (pastWeeks.length) {
+    targetWeek = pastWeeks[pastWeeks.length - 1];
+  }
+
+  const pendingTarget = [];
+  const earlierMissing = [];
+  const sortedUws = [...underwriters].sort();
+
+  sortedUws.forEach(uw => {
+    const uwUpper = uw.toUpperCase();
+    const uwSub = submittedAll.filter(r => String(r.underwriter || '').trim().toUpperCase() === uwUpper);
+    if (targetWeek && !uwSub.some(r => rowCoversWeek(r, targetWeek))) {
+      pendingTarget.push(uw);
+    }
+    const missedLabels = [];
+    pastWeeks.forEach(w => {
+      if (targetWeek && w.label === targetWeek.label) return;
+      if (!uwSub.some(r => rowCoversWeek(r, w))) missedLabels.push(w.label);
+    });
+    if (missedLabels.length) earlierMissing.push({ uw: uw, weeks: missedLabels });
+  });
+
+  return {
+    curMonthLabel: curMonthLabel,
+    targetWeek: targetWeek,
+    pendingTarget: pendingTarget,
+    declaredCount: sortedUws.length - pendingTarget.length,
+    totalCount: sortedUws.length,
+    earlierMissing: earlierMissing
+  };
+}
+
+function renderActionBanner() {
+  const el = document.getElementById('actionBanner');
+  if (!el) return;
+  if (!sessionUser) { el.style.display = 'none'; return; }
+
+  const allDrafts = data.filter(r => !r._submitted && !isBlankRow(r));
+  const dueHint = 'Due Tue 11:59 PM · ' + formatDueCountdownShort();
+
+  if (myUnderwriter) {
+    const st = getUnderwriterStatusSummary(myUnderwriter);
+    const items = [];
+    let severity = 'ab-ok';
+
+    if (st.drafts.length > 0) {
+      severity = 'ab-warn';
+      const firstId = st.drafts[0]._id;
+      items.push(`<div class="ab-item">
+        <div>🟠 <strong>Unsubmitted Draft:</strong> You have <strong>${st.drafts.length}</strong> row${st.drafts.length > 1 ? 's' : ''} saved locally that ${st.drafts.length > 1 ? 'have' : 'has'} <strong>NOT</strong> been sent to Google Sheets yet!</div>
+        <div class="ab-actions"><button type="button" class="ab-btn ab-btn-warn" onclick="jumpToDraft(${firstId})">Jump to Draft &rarr;</button></div>
+      </div>`);
+    }
+
+    if (st.curMonthMissing.length >= 2) {
+      severity = 'ab-danger';
+      const w0 = st.curMonthMissing[0];
+      const wLabels = st.curMonthMissing.map(w => w.label).join(', ');
+      items.push(`<div class="ab-item">
+        <div>🔴 <strong>${st.curMonthMissing.length} Missing Weeks in ${escHtml(st.curMonthLabel)} (${escHtml(wLabels)}):</strong> Strict &times;3 penalty applies — submit late now to reduce <strong>3 pts &rarr; 1 pt</strong> per week.</div>
+        <div class="ab-actions">
+          <button type="button" class="ab-btn ab-btn-danger" onclick="quickDeclareWeek('${escHtml(myUnderwriter)}','${w0.start}','${w0.end}')">+ File ${w0.label} Travel</button>
+          <button type="button" class="ab-btn ab-btn-subtle" onclick="quickDeclareOfficeDuty('${escHtml(myUnderwriter)}','${w0.start}','${w0.end}')">🏢 ${w0.label} Office Duty</button>
+          <button type="button" class="ab-btn ab-btn-subtle" onclick="openTravelMonthForUw('${escHtml(st.curMonthLabel)}','${escHtml(myUnderwriter)}')">View All &rarr;</button>
+        </div>
+      </div>`);
+    } else if (st.curMonthMissing.length === 1) {
+      if (severity !== 'ab-danger') severity = 'ab-warn';
+      const w0 = st.curMonthMissing[0];
+      items.push(`<div class="ab-item">
+        <div>🟡 <strong>Missed ${w0.label} (${escHtml(formatWeekRange(w0.start, w0.end))}):</strong> Active Grace Buffer (<strong>0 pts</strong> right now) — file before month-end or a 2nd missed week to avoid a 3-pt penalty!</div>
+        <div class="ab-actions">
+          <button type="button" class="ab-btn ab-btn-primary" onclick="quickDeclareWeek('${escHtml(myUnderwriter)}','${w0.start}','${w0.end}')">+ File Travel</button>
+          <button type="button" class="ab-btn ab-btn-subtle" onclick="quickDeclareOfficeDuty('${escHtml(myUnderwriter)}','${w0.start}','${w0.end}')">🏢 Office Duty</button>
+        </div>
+      </div>`);
+    }
+
+    if (st.currentWeekPending) {
+      if (severity === 'ab-ok') severity = 'ab-warn';
+      const cw = st.currentWeekPending;
+      items.push(`<div class="ab-item">
+        <div>⏳ <strong>This Week (${cw.label} · ${escHtml(formatWeekRange(cw.start, cw.end))}):</strong> No report submitted yet.</div>
+        <div class="ab-actions">
+          <button type="button" class="ab-btn ab-btn-primary" onclick="quickDeclareWeek('${escHtml(myUnderwriter)}','${cw.start}','${cw.end}')">+ File Travel</button>
+          <button type="button" class="ab-btn ab-btn-subtle" onclick="quickDeclareOfficeDuty('${escHtml(myUnderwriter)}','${cw.start}','${cw.end}')">🏢 Office Duty</button>
+        </div>
+      </div>`);
+    }
+
+    if (st.pastQuarterMissing.length > 0) {
+      severity = 'ab-danger';
+      const p0 = st.pastQuarterMissing[0];
+      const preview = st.pastQuarterMissing.slice(0, 3).map(p => `${p.month} ${p.label}`).join(', ') + (st.pastQuarterMissing.length > 3 ? ` +${st.pastQuarterMissing.length - 3} more` : '');
+      items.push(`<div class="ab-item">
+        <div>🚨 <strong>${st.pastQuarterMissing.length} Undeclared Past-Month Week${st.pastQuarterMissing.length > 1 ? 's' : ''} (${escHtml(preview)}):</strong> File late to cure 3 pts &rarr; 1 pt.</div>
+        <div class="ab-actions">
+          <button type="button" class="ab-btn ab-btn-danger" onclick="quickDeclareWeek('${escHtml(myUnderwriter)}','${p0.start}','${p0.end}')">Fix ${escHtml(p0.month)} ${p0.label} &rarr;</button>
+          <button type="button" class="ab-btn ab-btn-subtle" onclick="selectCompUnderwriter('${escHtml(myUnderwriter)}');switchTab('compliance')">View Audit</button>
+        </div>
+      </div>`);
+    }
+
+    el.style.display = 'block';
+    if (items.length === 0) {
+      el.className = 'action-banner ab-ok';
+      el.innerHTML = `<div class="ab-head">
+        <span>✅ ALL CAUGHT UP, ${escHtml(myUnderwriter)} &mdash; Current week declared &middot; 0 unsaved drafts &middot; 0 missing weeks${st.hasMultiMonthData ? ' in ' + escHtml(st.curQLabel) : ''}.</span>
+        <span style="font-size:11px;font-weight:500;opacity:0.85;">${escHtml(dueHint)}</span>
+      </div>`;
+    } else {
+      el.className = 'action-banner ' + severity;
+      el.innerHTML = `<div class="ab-head">
+        <span>🔔 HELLO, ${escHtml(myUnderwriter)} &mdash; Action Needed (${items.length} item${items.length > 1 ? 's' : ''})</span>
+        <span style="font-size:11px;font-weight:600;">${escHtml(dueHint)}</span>
+      </div><div class="ab-list">${items.join('')}</div>`;
+    }
+    return;
+  }
+
+  // No personal underwriter selected yet
+  if (isAdmin()) {
+    const reg = getRegionalPendingSummary();
+    const pendingN = reg.pendingTarget.length;
+    const cls = (allDrafts.length > 0 || pendingN > 0) ? 'ab-info' : 'ab-ok';
+    let inner = `<div class="ab-head">
+      <span>📋 Supervisor Reporting Pulse (${escHtml(reg.curMonthLabel)})${reg.targetWeek ? ' &mdash; ' + reg.targetWeek.label + ' (' + escHtml(formatWeekRange(reg.targetWeek.start, reg.targetWeek.end)) + '): <strong>' + reg.declaredCount + '/' + reg.totalCount + '</strong> declared, <strong>' + pendingN + '</strong> pending' : ''}</span>
+      <div class="ab-actions">
+        <button type="button" class="ab-btn ab-btn-primary" onclick="copyWeeklyReminder()">📢 Copy Weekly Reminder</button>
+        <button type="button" class="ab-btn ab-btn-subtle" onclick="travelUw='ALL';switchTab('travel')">View Travel Matrix &rarr;</button>
+      </div>
+    </div>`;
+    if (allDrafts.length > 0) {
+      inner += `<div class="ab-list"><div class="ab-item">
+        <div>🟠 <strong>Unsubmitted Local Drafts:</strong> ${allDrafts.length} row${allDrafts.length > 1 ? 's' : ''} not yet submitted to Google Sheets.</div>
+        <div class="ab-actions"><button type="button" class="ab-btn ab-btn-warn" onclick="jumpToDraft(${allDrafts[0]._id})">Jump to Draft &rarr;</button></div>
+      </div></div>`;
+    }
+    el.style.display = 'block';
+    el.className = 'action-banner ' + cls;
+    el.innerHTML = inner;
+  } else {
+    const sorted = [...underwriters].sort();
+    const opts = sorted.map(u => `<option value="${escHtml(u)}">${escHtml(uwDisplayOption(u))}</option>`).join('');
+    let inner = `<div class="ab-head" style="font-weight:500;">
+      <span>👋 <strong>Personalize your reminders:</strong> Select your Underwriter Code to see your weekly status, missing weeks, and draft alerts.</span>
+      <div class="ab-actions">
+        <select onchange="if(this.value)setMyUnderwriter(this.value)" style="font-size:12px;padding:4px 8px;border:1px solid var(--brand);border-radius:6px;background:var(--card);color:var(--ink);font-weight:600;font-family:inherit;cursor:pointer;">
+          <option value="">Choose Your Code…</option>${opts}
+        </select>
+      </div>
+    </div>`;
+    if (allDrafts.length > 0) {
+      inner += `<div class="ab-list"><div class="ab-item">
+        <div>🟠 <strong>Unsubmitted Draft:</strong> ${allDrafts.length} row${allDrafts.length > 1 ? 's' : ''} typed locally but not yet submitted to Google Sheets!</div>
+        <div class="ab-actions"><button type="button" class="ab-btn ab-btn-warn" onclick="jumpToDraft(${allDrafts[0]._id})">Jump to Draft &rarr;</button></div>
+      </div></div>`;
+    }
+    el.style.display = 'block';
+    el.className = 'action-banner ' + (allDrafts.length > 0 ? 'ab-warn' : 'ab-info');
+    el.innerHTML = inner;
+  }
+}
+
+function setTabBadge(id, count, kind, title) {
+  const b = document.getElementById(id);
+  if (!b) return;
+  if (!count || count <= 0) {
+    b.style.display = 'none';
+    b.textContent = '';
+    return;
+  }
+  b.style.display = 'inline-flex';
+  b.textContent = count > 99 ? '99+' : String(count);
+  b.className = 'tab-badge ' + (kind || 'danger');
+  if (title) b.title = title;
+}
+
+function updateTabBadges() {
+  if (myUnderwriter) {
+    const st = getUnderwriterStatusSummary(myUnderwriter);
+    setTabBadge('badgeAcc', st.drafts.length, 'warn', `${st.drafts.length} unsubmitted draft(s)`);
+    const missingTotal = st.curMonthMissing.length + st.pastQuarterMissing.length + (st.currentWeekPending ? 1 : 0);
+    const travelKind = (st.curMonthMissing.length > 0 || st.pastQuarterMissing.length > 0) ? 'danger' : 'warn';
+    setTabBadge('badgeTravel', missingTotal, travelKind, `${missingTotal} pending/missing week(s)`);
+    setTabBadge('badgeComp', st.quarterInfractions, 'danger', `${st.quarterInfractions} flagged infraction(s) this quarter`);
+  } else {
+    const allDrafts = data.filter(r => !r._submitted && !isBlankRow(r));
+    setTabBadge('badgeAcc', allDrafts.length, 'warn', `${allDrafts.length} unsubmitted draft(s)`);
+    if (isAdmin()) {
+      const reg = getRegionalPendingSummary();
+      setTabBadge('badgeTravel', reg.pendingTarget.length, reg.pendingTarget.length > 0 ? 'warn' : 'danger', `${reg.pendingTarget.length} underwriter(s) pending for latest week`);
+    } else {
+      setTabBadge('badgeTravel', 0);
+    }
+    setTabBadge('badgeComp', 0);
+  }
+}
+
+function buildWeeklyReminderText() {
+  const reg = getRegionalPendingSummary();
+  const targetDue = getNextTuesdayTarget();
+  const MONS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const dueStr = `Tuesday, ${MONS[targetDue.getMonth()]} ${targetDue.getDate()}, ${targetDue.getFullYear()} · 11:59 PM`;
+  const appUrl = (window.location && window.location.protocol && window.location.protocol.startsWith('http'))
+    ? window.location.href.split('#')[0].split('?')[0]
+    : 'https://szhadow41.github.io/PCIC-IU-Reports/';
+
+  const lines = [];
+  lines.push('📋 PCIC R10 Weekly Accomplishment Reminder');
+  lines.push('Deadline: ' + dueStr);
+  lines.push('');
+  if (reg.targetWeek) {
+    const wRange = formatWeekRange(reg.targetWeek.start, reg.targetWeek.end);
+    if (reg.pendingTarget.length > 0) {
+      lines.push(`⏳ Pending declaration for ${reg.targetWeek.label} (${wRange}) [${reg.pendingTarget.length}/${reg.totalCount}]:`);
+      lines.push(reg.pendingTarget.join(', '));
+    } else {
+      lines.push(`✅ All ${reg.totalCount} underwriters have declared for ${reg.targetWeek.label} (${wRange})!`);
+    }
+  }
+  if (reg.earlierMissing.length > 0) {
+    lines.push('');
+    lines.push(`⚠️ Earlier undeclared week(s) in ${reg.curMonthLabel}:`);
+    lines.push(reg.earlierMissing.map(x => `${x.uw} (${x.weeks.join(', ')})`).join(' · '));
+  }
+  lines.push('');
+  lines.push('Please file your Travel Order or declare "NO TRAVEL - OFFICE DUTY" / "NO TRAVEL - ON LEAVE" here:');
+  lines.push(appUrl);
+  return { text: lines.join('\n'), reg: reg };
+}
+
+function copyTextSafe(txt) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(txt).then(() => true).catch(() => false);
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return Promise.resolve(!!ok);
+  } catch (e) {
+    return Promise.resolve(false);
+  }
+}
+
+async function copyWeeklyReminder() {
+  const built = buildWeeklyReminderText();
+  const ta = document.getElementById('reminderText');
+  const sub = document.getElementById('reminderSubtitle');
+  if (ta) ta.value = built.text;
+  const copied = await copyTextSafe(built.text);
+  if (sub) {
+    sub.textContent = copied
+      ? `✅ Copied to clipboard! (${built.reg.pendingTarget.length} pending for ${built.reg.targetWeek ? built.reg.targetWeek.label : built.reg.curMonthLabel}) — Paste into Messenger or Viber.`
+      : 'Select and copy the message below to paste into Messenger or Viber.';
+  }
+  const modal = document.getElementById('reminderModal');
+  if (modal) modal.classList.add('show');
+  showToast(copied ? 'Weekly reminder copied to clipboard!' : 'Reminder ready — click Copy Message');
+}
+
+function closeReminderModal() {
+  const modal = document.getElementById('reminderModal');
+  if (modal) modal.classList.remove('show');
+}
+
+async function copyReminderTextFromModal() {
+  const ta = document.getElementById('reminderText');
+  if (!ta) return;
+  const ok = await copyTextSafe(ta.value);
+  if (!ok) { ta.focus(); ta.select(); }
+  showToast(ok ? 'Copied! Ready to paste in Messenger / Viber.' : 'Press Ctrl+C to copy selected message.');
+}
+
 function attemptLogin() {
   const input = document.getElementById('loginPass');
   const err = document.getElementById('loginError');
@@ -2779,14 +4100,22 @@ function attemptLogin() {
   if (!found) { err.textContent = 'Incorrect password. Try again.'; input.value = ''; input.focus(); return; }
   sessionUser = { name: found.name, role: found.role };
   try { sessionStorage.setItem('acc_session', JSON.stringify(sessionUser)); } catch(e) {}
+  const loginUwSel = document.getElementById('loginUw');
+  if (loginUwSel) {
+    setMyUnderwriter(loginUwSel.value || '', true, true);
+  }
   document.getElementById('loginModal').classList.remove('show');
   updateSessionBadge();
+  renderActionBanner();
+  updateTabBadges();
+  loadCloudState(getUserStateScope());
   showDisclaimer();
 }
 function signOut() {
   sessionUser = null;
   try { sessionStorage.removeItem('acc_session'); } catch(e) {}
   updateSessionBadge();
+  renderActionBanner();
   document.getElementById('loginModal').classList.add('show');
   const input = document.getElementById('loginPass');
   if (input) { input.value = ''; input.focus(); }
@@ -2798,13 +4127,34 @@ function updateSessionBadge() {
   if (badge) badge.textContent = sessionUser ? sessionUser.name : '—';
   if (btn) btn.style.display = sessionUser ? '' : 'none';
   if (rb) rb.style.display = isAdmin() ? '' : 'none';
+  updateReminderBtnVisibility();
 }
 function initAccess() {
+  try {
+    let initUw = '';
+    if (window.location && window.location.search) {
+      const p = new URLSearchParams(window.location.search);
+      const qUw = (p.get('uw') || '').trim().toUpperCase();
+      if (qUw && underwriters.includes(qUw)) initUw = qUw;
+    }
+    if (!initUw) {
+      const savedUw = sessionStorage.getItem('pcic_my_uw') || '';
+      if (savedUw && underwriters.includes(savedUw)) initUw = savedUw;
+    }
+    if (initUw) {
+      myUnderwriter = initUw;
+      travelUw = initUw;
+      compUw = initUw;
+    }
+  } catch(e) {}
+  populateMyUwDropdowns();
   try {
     const saved = JSON.parse(sessionStorage.getItem('acc_session') || 'null');
     if (saved && saved.name && CREDENTIALS.some(c => c.name === saved.name && c.role === saved.role)) {
       sessionUser = saved;
       updateSessionBadge();
+      renderActionBanner();
+      updateTabBadges();
       showDisclaimer();
       return;
     }
@@ -2813,10 +4163,8 @@ function initAccess() {
   updateSessionBadge();
   document.getElementById('loginModal').classList.add('show');
 }
-try {
-  const savedTheme = localStorage.getItem('pcic_theme') || 'light';
-  applyTheme(savedTheme);
-} catch(e) {}
+applyTheme('light');
+initAccess();
 try {
   const savedTab = sessionStorage.getItem('pcic_active_tab') || 'accomplishment';
   switchTab(savedTab);
@@ -2825,7 +4173,6 @@ try {
 }
 renderHeaders();
 render();
-initAccess();
 fetchFromSheet();
 initTopScrollSync();
 updateCountdown();
